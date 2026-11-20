@@ -12,6 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+// Converted from Go source: "command.go" in module github.com/spf13/cobra@v1.10.2.
+// Modified from the original by conversion to C# with go2cs 1.26.11.1.
+
 namespace go.github.com.spf13;
 
 using bytes = bytes_package;
@@ -30,6 +33,7 @@ using pflag = go.github.com.spf13.pflag_package;
 using ꓸꓸꓸany = Span<any>;
 using ꓸꓸꓸжCommand = Span<ж<cobra_package.Command>>;
 using ꓸꓸꓸжGroup = Span<ж<cobra_package.Group>>;
+using static cobra_package;
 
 partial class cobra_package {
 
@@ -118,6 +122,8 @@ partial struct Command {
     public bool DisableSuggestions;
     public nint SuggestionsMinimumDistance;
 }
+
+} partial class cobraᴛCommand {
 
 public static context.Context Context(this ref Command c) {
     return c.ctx;
@@ -359,7 +365,11 @@ public static Func<ж<Command>, error, error> /*f*/ FlagErrorFunc(this ref Comma
     return (ж<Command> cΔ1, error err) => err;
 }
 
+} partial class cobra_package {
+
 internal static UntypedInt minUsagePadding => 25;
+
+} partial class cobraᴛCommand {
 
 public static nint UsagePadding(this ref Command c) {
     if (c.parent == nil || minUsagePadding > c.parent.commandsMaxUseLen) {
@@ -368,7 +378,11 @@ public static nint UsagePadding(this ref Command c) {
     return c.parent.commandsMaxUseLen;
 }
 
+} partial class cobra_package {
+
 internal static UntypedInt minCommandPathPadding => 11;
+
+} partial class cobraᴛCommand {
 
 public static nint CommandPathPadding(this ref Command c) {
     if (c.parent == nil || minCommandPathPadding > c.parent.commandsMaxCommandPathLen) {
@@ -377,7 +391,11 @@ public static nint CommandPathPadding(this ref Command c) {
     return c.parent.commandsMaxCommandPathLen;
 }
 
+} partial class cobra_package {
+
 internal static UntypedInt minNamePadding => 11;
+
+} partial class cobraᴛCommand {
 
 public static nint NamePadding(this ref Command c) {
     if (c.parent == nil || minNamePadding > c.parent.commandsMaxNameLen) {
@@ -440,6 +458,8 @@ public static @string ErrPrefix(this ref Command c) {
     }
     return "Error:";
 }
+
+} partial class cobra_package {
 
 internal static bool hasNoOptDefVal(@string name, ж<flag.FlagSet> fs) {
     var flagΔ1 = fs.Lookup(name);
@@ -506,6 +526,8 @@ break_Loop:;
     return commands;
 }
 
+} partial class cobraᴛCommand {
+
 internal static slice<@string> argsMinusFirstX(this ж<Command> Ꮡc, slice<@string> args, @string x) {
     ref var c = ref Ꮡc.DerefOrNull();
 
@@ -544,9 +566,13 @@ break_Loop:;
     return args;
 }
 
+} partial class cobra_package {
+
 internal static bool isFlagArg(@string arg) {
     return ((len(arg) >= 3 && arg[0..2] == "--") || (len(arg) >= 2 && arg[0] == '-' && arg[1] != '-'));
 }
+
+} partial class cobraᴛCommand {
 
 public static (ж<Command>, slice<@string>, error) Find(this ж<Command> Ꮡc, slice<@string> args) {
     ref var innerfind = ref heap<Func<ж<Command>, slice<@string>, (ж<Command>, slice<@string>)>>(out var Ꮡinnerfind);
@@ -1094,11 +1120,17 @@ public static void ResetCommands(this ref Command c) {
     c.parentsPflags = default;
 }
 
+} partial class cobra_package {
+
 partial struct commandSorterByName /*[]ж<Command>*/;
+
+} partial class cobraᴛcommandSorterByName {
 
 internal static nint Len(this commandSorterByName c) { return len(c); }
 internal static void Swap(this commandSorterByName c, nint i, nint j) { (c[i], c[j]) = (c[j], c[i]); }
 internal static bool Less(this commandSorterByName c, nint i, nint j) { return c[i].Name() < c[j].Name(); }
+
+} partial class cobraᴛCommand {
 
 public static slice<ж<Command>> Commands(this ref Command c) {
     if (EnableCommandSorting && !c.commandsAreSorted) {
@@ -1653,6 +1685,8 @@ internal static void updateParentsPflags(this ж<Command> Ꮡc) {
         Ꮡc.Value.parentsPflags.AddFlagSet(parent.PersistentFlags());
     });
 }
+
+} partial class cobra_package {
 
 internal static bool commandNameMatches(@string s, @string t) {
     if (EnableCaseInsensitive) {

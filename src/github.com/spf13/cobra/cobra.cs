@@ -12,6 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+// Converted from Go source: "cobra.go" in module github.com/spf13/cobra@v1.10.2.
+// Modified from the original by conversion to C# with go2cs 1.26.11.1.
+
 namespace go.github.com.spf13;
 
 using fmt = fmt_package;
@@ -97,15 +100,15 @@ public static bool Gt(any a, any b) {
     var av = reflect.ValueOf(a);
 
     switch (av.Kind()) {
-    case var ᴛ when ᴛ == reflect.Array || ᴛ == reflect.Chan || ᴛ == reflect.Map || ᴛ == reflect.ΔSlice: {
+    case var ᴛ when ᴛ == reflect.Array || ᴛ == reflect.Chan || ᴛ == reflect.Map || ᴛ == reflect.Slice: {
         left = (int64)av.Len();
         break;
     }
-    case var ᴛ when ᴛ == reflect.ΔInt || ᴛ == reflect.Int8 || ᴛ == reflect.Int16 || ᴛ == reflect.Int32 || ᴛ == reflect.Int64: {
+    case var ᴛ when ᴛ == reflect.Int || ᴛ == reflect.Int8 || ᴛ == reflect.Int16 || ᴛ == reflect.Int32 || ᴛ == reflect.Int64: {
         left = av.Int();
         break;
     }
-    case var ᴛ when ᴛ == reflect.ΔString: {
+    case var ᴛ when ᴛ == reflect.String: {
         (left, _) = strconv.ParseInt(av.String(), 10, 64);
         break;
     }}
@@ -113,15 +116,15 @@ public static bool Gt(any a, any b) {
     var bv = reflect.ValueOf(b);
 
     switch (bv.Kind()) {
-    case var ᴛ when ᴛ == reflect.Array || ᴛ == reflect.Chan || ᴛ == reflect.Map || ᴛ == reflect.ΔSlice: {
+    case var ᴛ when ᴛ == reflect.Array || ᴛ == reflect.Chan || ᴛ == reflect.Map || ᴛ == reflect.Slice: {
         right = (int64)bv.Len();
         break;
     }
-    case var ᴛ when ᴛ == reflect.ΔInt || ᴛ == reflect.Int8 || ᴛ == reflect.Int16 || ᴛ == reflect.Int32 || ᴛ == reflect.Int64: {
+    case var ᴛ when ᴛ == reflect.Int || ᴛ == reflect.Int8 || ᴛ == reflect.Int16 || ᴛ == reflect.Int32 || ᴛ == reflect.Int64: {
         right = bv.Int();
         break;
     }
-    case var ᴛ when ᴛ == reflect.ΔString: {
+    case var ᴛ when ᴛ == reflect.String: {
         (right, _) = strconv.ParseInt(bv.String(), 10, 64);
         break;
     }}
@@ -134,14 +137,14 @@ public static bool Eq(any a, any b) {
     var bv = reflect.ValueOf(b);
 
     switch (av.Kind()) {
-    case var ᴛ when ᴛ == reflect.Array || ᴛ == reflect.Chan || ᴛ == reflect.Map || ᴛ == reflect.ΔSlice: {
+    case var ᴛ when ᴛ == reflect.Array || ᴛ == reflect.Chan || ᴛ == reflect.Map || ᴛ == reflect.Slice: {
         throw panic("Eq called on unsupported type");
         break;
     }
-    case var ᴛ when ᴛ == reflect.ΔInt || ᴛ == reflect.Int8 || ᴛ == reflect.Int16 || ᴛ == reflect.Int32 || ᴛ == reflect.Int64: {
+    case var ᴛ when ᴛ == reflect.Int || ᴛ == reflect.Int8 || ᴛ == reflect.Int16 || ᴛ == reflect.Int32 || ᴛ == reflect.Int64: {
         return av.Int() == bv.Int();
     }
-    case var ᴛ when ᴛ == reflect.ΔString: {
+    case var ᴛ when ᴛ == reflect.String: {
         return av.String() == bv.String();
     }}
 

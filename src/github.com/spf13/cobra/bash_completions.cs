@@ -12,6 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+// Converted from Go source: "bash_completions.go" in module github.com/spf13/cobra@v1.10.2.
+// Modified from the original by conversion to C# with go2cs 1.26.11.1.
+
 namespace go.github.com.spf13;
 
 using bytes = bytes_package;
@@ -22,6 +25,7 @@ using sort = sort_package;
 using strings = strings_package;
 using pflag = go.github.com.spf13.pflag_package;
 using go.github.com.spf13;
+using static cobra_package;
 
 partial class cobra_package {
 
@@ -463,9 +467,8 @@ internal static void writeCommands(io.StringWriter buf, ж<Command> Ꮡcmd) {
 
 internal static void writeFlagHandler(io.StringWriter buf, @string name, map<@string, slice<@string>> annotations, ж<Command> cmd) {
     foreach (var (key, value) in annotations) {
-        var exprᴛ1 = key;
         switch (ᐧ) {
-        case {} when exprᴛ1 == BashCompFilenameExt: {
+        case {} when key == BashCompFilenameExt: {
             WriteStringAndCheck(buf, fmt.Sprintf("    flags_with_completion+=(%q)\n"u8, name));
 
             @string ext = default;
@@ -477,7 +480,7 @@ internal static void writeFlagHandler(io.StringWriter buf, @string name, map<@st
             WriteStringAndCheck(buf, fmt.Sprintf("    flags_completion+=(%q)\n"u8, ext));
             break;
         }
-        case {} when exprᴛ1 == BashCompCustom: {
+        case {} when key == BashCompCustom: {
             WriteStringAndCheck(buf, fmt.Sprintf("    flags_with_completion+=(%q)\n"u8, name));
 
             if (len(value) > 0) {
@@ -488,7 +491,7 @@ internal static void writeFlagHandler(io.StringWriter buf, @string name, map<@st
             }
             break;
         }
-        case {} when exprᴛ1 == BashCompSubdirsInDir: {
+        case {} when key == BashCompSubdirsInDir: {
             WriteStringAndCheck(buf, fmt.Sprintf("    flags_with_completion+=(%q)\n"u8, name));
 
             @string ext = default;
@@ -701,6 +704,8 @@ internal static void gen(io.StringWriter buf, ж<Command> Ꮡcmd) {
     WriteStringAndCheck(buf, "}\n\n");
 }
 
+} partial class cobraᴛCommand {
+
 public static error GenBashCompletion(this ж<Command> Ꮡc, io.Writer w) {
     ref var c = ref Ꮡc.DerefOrNull();
 
@@ -716,9 +721,13 @@ public static error GenBashCompletion(this ж<Command> Ꮡc, io.Writer w) {
     return err;
 }
 
+} partial class cobra_package {
+
 internal static bool nonCompletableFlag(ref pflag.Flag flag) {
     return flag.Hidden || len(flag.Deprecated) > 0;
 }
+
+} partial class cobraᴛCommand {
 
 public static error GenBashCompletionFile(this ж<Command> Ꮡc, @string filename) {
     GoFrame ᒐ = default;
@@ -736,4 +745,4 @@ public static error GenBashCompletionFile(this ж<Command> Ꮡc, @string filenam
     finally { ᒐ.Run(); }
 }
 
-} // end cobra_package
+} // end cobraᴛCommand

@@ -1,8 +1,12 @@
+// Converted from Go source: "int32_slice.go" in module github.com/spf13/pflag@v1.0.9.
+// Modified from the original by conversion to C# with go2cs 1.26.11.1.
+
 namespace go.github.com.spf13;
 
 using fmt = fmt_package;
 using strconv = strconv_package;
 using strings = strings_package;
+using static pflag_package;
 
 partial class pflag_package {
 
@@ -17,6 +21,8 @@ internal static ж<int32SliceValue> newInt32SliceValue(slice<int32> val, ж<slic
     isv.value.ValueSlot = val;
     return isv;
 }
+
+} partial class pflagᴛint32SliceValue {
 
 internal static error Set(this ref int32SliceValue s, @string val) {
     var ss = strings.Split(val, ",");
@@ -93,6 +99,8 @@ internal static slice<@string> GetSlice(this ref int32SliceValue s) {
     return @out;
 }
 
+} partial class pflag_package {
+
 internal static (any, error) int32SliceConv(@string val) {
     val = strings.Trim(val, "[]");
     if (len(val) == 0) {
@@ -112,6 +120,8 @@ internal static (any, error) int32SliceConv(@string val) {
     return (@out, default);
 }
 
+} partial class pflagᴛFlagSet {
+
 public static (slice<int32>, error) GetInt32Slice(this ж<FlagSet> Ꮡf, @string name) {
     var (val, err) = Ꮡf.getFlagType(name, "int32Slice", int32SliceConv);
     if (err != nil) {
@@ -128,6 +138,8 @@ public static void Int32SliceVarP(this ж<FlagSet> Ꮡf, ж<slice<int32>> p, @st
     Ꮡf.VarP(new int32SliceValueжValue(newInt32SliceValue(value, p)), name, shorthand, usage);
 }
 
+} partial class pflag_package {
+
 public static void Int32SliceVar(ж<slice<int32>> p, @string name, slice<int32> value, @string usage) {
     CommandLine.VarP(new int32SliceValueжValue(newInt32SliceValue(value, p)), name, "", usage);
 }
@@ -135,6 +147,8 @@ public static void Int32SliceVar(ж<slice<int32>> p, @string name, slice<int32> 
 public static void Int32SliceVarP(ж<slice<int32>> p, @string name, @string shorthand, slice<int32> value, @string usage) {
     CommandLine.VarP(new int32SliceValueжValue(newInt32SliceValue(value, p)), name, shorthand, usage);
 }
+
+} partial class pflagᴛFlagSet {
 
 public static ж<slice<int32>> Int32Slice(this ж<FlagSet> Ꮡf, @string name, slice<int32> value, @string usage) {
     ref var p = ref heap<slice<int32>>(slice<int32>([]), out var Ꮡp);
@@ -147,6 +161,8 @@ public static ж<slice<int32>> Int32SliceP(this ж<FlagSet> Ꮡf, @string name, 
     Ꮡf.Int32SliceVarP(Ꮡp, name, shorthand, value, usage);
     return Ꮡp;
 }
+
+} partial class pflag_package {
 
 public static ж<slice<int32>> Int32Slice(@string name, slice<int32> value, @string usage) {
     return CommandLine.Int32SliceP(name, "", value, usage);

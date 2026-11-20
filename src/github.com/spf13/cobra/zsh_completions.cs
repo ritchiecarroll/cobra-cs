@@ -12,6 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+// Converted from Go source: "zsh_completions.go" in module github.com/spf13/cobra@v1.10.2.
+// Modified from the original by conversion to C# with go2cs 1.26.11.1.
+
 namespace go.github.com.spf13;
 
 using bytes = bytes_package;
@@ -19,8 +22,11 @@ using fmt = fmt_package;
 using io = io_package;
 using os = os_package;
 using ꓸꓸꓸstring = Span<@string>;
+using static cobra_package;
 
 partial class cobra_package {
+
+} partial class cobraᴛCommand {
 
 public static error GenZshCompletionFile(this ж<Command> Ꮡc, @string filename) {
     return Ꮡc.genZshCompletionFile(filename, true);
@@ -74,6 +80,8 @@ internal static error genZshCompletion(this ref Command c, io.Writer w, bool inc
     var (_, err) = buf.WriteTo(w);
     return err;
 }
+
+} partial class cobra_package {
 
 internal static void genZshComp(io.StringWriter buf, @string name, bool includeDesc) {
     @string compCmd = ShellCompRequestCmd;

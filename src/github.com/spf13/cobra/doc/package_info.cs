@@ -58,11 +58,11 @@ using static go.github.com.spf13.cobra.doc_package;
 // or has none - golib, the BCL and hand-written conversions - and reports its own C# position.
 
 // <GoSourcePositionMaps>
-[assembly: GoPositionMap("github.com/spf13/cobra@v1.10.2/doc/man_docs.go", "man_docs.cs", "ACJMggAGEsKCgpSCgpSCpoKCpoKClIKCgoKUpIIAFDSygpSCpoKCpoKClIKUgoKCgoKUlJSCgpSmooKCpsaCgoKCpqKCgpSCgpSUgpSElJSClIK4goKCgoKUgoKCgriygpaUlIKCgoKUgoKCgoKCgoKCgriCgoKClIKUlIKU", "160-184:1;225-229:1", "", "", "76:21")]
-[assembly: GoPositionMap("github.com/spf13/cobra@v1.10.2/doc/md_docs.go", "md_docs.cs", "ACFAooKCgoKCpoKCgoKClKiCqKKClIKUgoKCgqaCpoKCpoKUgoKCgoKCgoKCgsqClIKClIKCgpSUgpSCAAISgoKCqsKCgpSCuIKCgoKUpIKUgpQ=", "53-53:1;91-95:1;126-126:1;127-127:2", "", "", "150:21")]
-[assembly: GoPositionMap("github.com/spf13/cobra@v1.10.2/doc/rest_docs.go", "rest_docs.cs", "AB88ooKCgoKCgqaCgoKCgoKUqIKogqiigpSClIKCgpSUgoKCgoKClIKmgoKCpoKUgoKCgoKCgoKCgsqClIKClIKClJSClIIAAhKCgqrCgoKUgriCgoKClKSClIKU2IKCgoKCgoKUgpQ=", "105-109:1;139-139:1", "", "", "161:21")]
-[assembly: GoPositionMap("github.com/spf13/cobra@v1.10.2/doc/util.go", "util.cs", "ABY0ooKUgoKUlKqCgpTKgoI=")]
-[assembly: GoPositionMap("github.com/spf13/cobra@v1.10.2/doc/yaml_docs.go", "yaml_docs.cs", "ADFqgoKCqMKCgpSCuIKCgoKUpIKUgpTYgqiigpSClIKUgqaCpoKClIKCpoKCgoKUgoKCgpSUpoKCgqaClKailIiC3JTKuA==", "54-54:1;55-55:2;89-89:1;152-172:1", "", "160=forceMultiLine/1/1/4;168=forceMultiLine/1/2/2,forceMultiLine/2/2/3", "77:21")]
+[assembly: GoPositionMap("github.com/spf13/cobra@v1.10.2/doc/man_docs.go", "man_docs.cs", "ACVMggAGEsKCgpSCgpSCpoKCpoKClIKCgoKUpIIAFDSygpSCpoKCpoKClIKUgoKCgoKUlJSCgpSmooKCpsaCgoKCpqKCgpSCgpSUgpSElJSClIK4goKCgoKUgoKCgriygpaUlIKCgoKUgoKCgoKCgoKCgriCgoKClIKUlIKU", "160-184:1;225-229:1", "", "", "79:21")]
+[assembly: GoPositionMap("github.com/spf13/cobra@v1.10.2/doc/md_docs.go", "md_docs.cs", "ACRAooKCgoKCpoKCgoKClKiCqKKClIKUgoKCgqaCpoKCpoKUgoKCgoKCgoKCgsqClIKClIKCgpSUgpSCAAISgoKCqsKCgpSCuIKCgoKUpIKUgpQ=", "53-53:1;91-95:1;126-126:1;127-127:2", "", "", "153:21")]
+[assembly: GoPositionMap("github.com/spf13/cobra@v1.10.2/doc/rest_docs.go", "rest_docs.cs", "ACI8ooKCgoKCgqaCgoKCgoKUqIKogqiigpSClIKCgpSUgoKCgoKClIKmgoKCpoKUgoKCgoKCgoKCgsqClIKClIKClJSClIIAAhKCgqrCgoKUgriCgoKClKSClIKU2IKCgoKCgoKUgpQ=", "105-109:1;139-139:1", "", "", "164:21")]
+[assembly: GoPositionMap("github.com/spf13/cobra@v1.10.2/doc/util.go", "util.cs", "ABo0ooKUgoKUlKqCgpTqgoI=")]
+[assembly: GoPositionMap("github.com/spf13/cobra@v1.10.2/doc/yaml_docs.go", "yaml_docs.cs", "ADRqgoKCqMKCgpSCuIKCgoKUpIKUgpTYgqiigpSClIKUgqaCpoKClIKCpoKCgoKUgoKCgpSUpoKCgqaClKailIiC3JTKuA==", "54-54:1;55-55:2;89-89:1;152-172:1", "", "163=forceMultiLine/1/1/4;171=forceMultiLine/1/2/2,forceMultiLine/2/2/3", "80:21")]
 // </GoSourcePositionMaps>
 
 namespace go.github.com.spf13.cobra;
@@ -106,3 +106,13 @@ public static partial class doc_package
     [GoInit] internal static void initᴛᴛimportꓸtime() => builtin.initPackage(typeof(time_package));
     // </ImportInitializers>
 }
+
+// A Go method is an extension method on its receiver type. The methods of one type are
+// in a class of their own beside the package class, so that a method and a package-level
+// type, constant or variable can share a name as they do in Go. Each class is declared
+// below with the type it holds the methods of; its blocks are in the converted sources,
+// in Go's declaration order.
+
+// <MethodHolders>
+[GoMethodHost(typeof(doc_package.byName)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class docᴛbyName;
+// </MethodHolders>

@@ -12,6 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+// Converted from Go source: "powershell_completions.go" in module github.com/spf13/cobra@v1.10.2.
+// Modified from the original by conversion to C# with go2cs 1.26.11.1.
+
 namespace go.github.com.spf13;
 
 using bytes = bytes_package;
@@ -19,6 +22,7 @@ using fmt = fmt_package;
 using io = io_package;
 using os = os_package;
 using strings = strings_package;
+using static cobra_package;
 
 partial class cobra_package {
 
@@ -316,6 +320,8 @@ Register-ArgumentCompleter -CommandName '%[1]s' -ScriptBlock ${__%[2]sCompleterB
         ShellCompDirectiveFilterFileExt, ShellCompDirectiveFilterDirs, ShellCompDirectiveKeepOrder, activeHelpEnvVar(name)));
 }
 
+} partial class cobraᴛCommand {
+
 internal static error genPowerShellCompletion(this ref Command c, io.Writer w, bool includeDesc) {
     var buf = @new<bytes.Buffer>();
     genPowerShellComp(new bytes_BufferжStringWriter(buf), c.Name(), includeDesc);
@@ -357,4 +363,4 @@ public static error GenPowerShellCompletionWithDesc(this ref Command c, io.Write
     return c.genPowerShellCompletion(w, true);
 }
 
-} // end cobra_package
+} // end cobraᴛCommand

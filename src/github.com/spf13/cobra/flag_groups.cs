@@ -12,6 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+// Converted from Go source: "flag_groups.go" in module github.com/spf13/cobra@v1.10.2.
+// Modified from the original by conversion to C# with go2cs 1.26.11.1.
+
 namespace go.github.com.spf13;
 
 using fmt = fmt_package;
@@ -21,12 +24,15 @@ using flag = go.github.com.spf13.pflag_package;
 using go.github.com.spf13;
 using pflag = go.github.com.spf13.pflag_package;
 using ꓸꓸꓸstring = Span<@string>;
+using static cobra_package;
 
 partial class cobra_package {
 
 internal static readonly @string requiredAsGroupAnnotation = "cobra_annotation_required_if_others_set"u8;
 internal static readonly @string oneRequiredAnnotation = "cobra_annotation_one_required"u8;
 internal static readonly @string mutuallyExclusiveAnnotation = "cobra_annotation_mutually_exclusive"u8;
+
+} partial class cobraᴛCommand {
 
 public static void MarkFlagsRequiredTogether(this ж<Command> Ꮡc, params ꓸꓸꓸstring flagNamesʗp) {
     var flagNames = flagNamesʗp.slice();
@@ -113,6 +119,8 @@ public static error ValidateFlagGroups(this ref Command c) {
     }
     return default;
 }
+
+} partial class cobra_package {
 
 internal static bool hasAllFlags(ж<flag.FlagSet> fs, params ꓸꓸꓸstring flagnamesʗp) {
     var flagnames = flagnamesʗp.sslice();
@@ -223,6 +231,8 @@ internal static slice<@string> sortedKeys(map<@string, map<@string, bool>> m) {
     return keys;
 }
 
+} partial class cobraᴛCommand {
+
 internal static void enforceFlagGroupsForCompletion(this ref Command c) {
     if (c.DisableFlagParsing) {
         return;
@@ -284,4 +294,4 @@ internal static void enforceFlagGroupsForCompletion(this ref Command c) {
     }
 }
 
-} // end cobra_package
+} // end cobraᴛCommand

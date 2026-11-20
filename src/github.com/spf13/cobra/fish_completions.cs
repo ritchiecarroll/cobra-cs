@@ -12,6 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+// Converted from Go source: "fish_completions.go" in module github.com/spf13/cobra@v1.10.2.
+// Modified from the original by conversion to C# with go2cs 1.26.11.1.
+
 namespace go.github.com.spf13;
 
 using bytes = bytes_package;
@@ -19,6 +22,7 @@ using fmt = fmt_package;
 using io = io_package;
 using os = os_package;
 using strings = strings_package;
+using static cobra_package;
 
 partial class cobra_package {
 
@@ -273,6 +277,8 @@ complete -k -c %[2]s -n '__%[1]s_requires_order_preservation && __%[1]s_prepare_
         ShellCompDirectiveFilterFileExt, ShellCompDirectiveFilterDirs, ShellCompDirectiveKeepOrder, activeHelpEnvVar(name)));
 }
 
+} partial class cobraᴛCommand {
+
 public static error GenFishCompletion(this ref Command c, io.Writer w, bool includeDesc) {
     var buf = @new<bytes.Buffer>();
     genFishComp(new bytes_BufferжStringWriter(buf), c.Name(), includeDesc);
@@ -298,4 +304,4 @@ public static error GenFishCompletionFile(this ж<Command> Ꮡc, @string filenam
     finally { ᒐ.Run(); }
 }
 
-} // end cobra_package
+} // end cobraᴛCommand

@@ -12,6 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+// Converted from Go source: "completions.go" in module github.com/spf13/cobra@v1.10.2.
+// Modified from the original by conversion to C# with go2cs 1.26.11.1.
+
 global using Completion = go.@string;
 global using CompletionFunc = System.Func<go.ж<go.github.com.spf13.cobra_package.Command>, go.slice<go.@string>, go.@string, (go.slice<go.@string>, go.github.com.spf13.cobra_package.ShellCompDirective)>;
 
@@ -28,6 +31,7 @@ using fs = go.io.fs_package;
 using go.github.com.spf13;
 using io = io_package;
 using ꓸꓸꓸstring = Span<@string>;
+using static cobra_package;
 
 partial class cobra_package {
 
@@ -45,9 +49,13 @@ partial struct flagCompError {
     internal @string flagName;
 }
 
+} partial class cobraᴛflagCompError {
+
 internal static @string Error(this ref flagCompError e) {
     return "Subcommand '"u8 + e.subCommand + "' does not support flag '"u8 + e.flagName + "'"u8;
 }
+
+} partial class cobra_package {
 
 public static ShellCompDirective ShellCompDirectiveError => /* 1 << iota */ 1;
 public static ShellCompDirective ShellCompDirectiveNoSpace => 2;
@@ -71,11 +79,15 @@ partial struct CompletionOptions {
     public ж<ShellCompDirective> DefaultShellCompDirective;
 }
 
+} partial class cobraᴛCompletionOptions {
+
 public static void SetDefaultShellCompDirective(this ref CompletionOptions receiver, ShellCompDirective directiveʗp) {
     ref var directive = ref heap(directiveʗp, out var Ꮡdirective);
 
     receiver.DefaultShellCompDirective = Ꮡdirective;
 }
+
+} partial class cobra_package {
 
 public static Completion CompletionWithDesc(@string choice, @string description) {
     return choice + "\t"u8 + description;
@@ -89,6 +101,8 @@ public static CompletionFunc FixedCompletions(slice<Completion> choices, ShellCo
     var choicesʗ1 = choices;
     return (ж<Command> cmd, slice<@string> args, @string toComplete) => (choicesʗ1, directive);
 }
+
+} partial class cobraᴛCommand {
 
 public static error RegisterFlagCompletionFunc(this ж<Command> Ꮡc, @string flagName, CompletionFunc f) {
     GoFrame ᒐ = default;
@@ -128,6 +142,8 @@ public static (CompletionFunc, bool) GetFlagCompletionFunc(this ж<Command> Ꮡc
     finally { ᒐ.Run(); }
 }
 
+} partial class cobraᴛShellCompDirective {
+
 internal static @string @string(this ShellCompDirective d) {
     var directivesᴷ = new stackAppend<@string>();
 
@@ -159,6 +175,8 @@ internal static @string @string(this ShellCompDirective d) {
     }
     return strings.Join(directives, ", ");
 }
+
+} partial class cobraᴛCommand {
 
 internal static void initCompleteCmd(this ж<Command> Ꮡc, slice<@string> args) {
     ref var c = ref Ꮡc.DerefOrNull();
@@ -216,9 +234,13 @@ internal static void initCompleteCmd(this ж<Command> Ꮡc, slice<@string> args)
     }
 }
 
+} partial class cobra_package {
+
 partial interface SliceValue {
     slice<@string> GetSlice();
 }
+
+} partial class cobraᴛCommand {
 
 internal static (ж<Command>, slice<Completion>, ShellCompDirective, error) getCompletions(this ж<Command> Ꮡc, slice<@string> args) {
     ref var c = ref Ꮡc.DerefOrNull();
@@ -403,6 +425,8 @@ internal static (ж<Command>, slice<Completion>, ShellCompDirective, error) getC
     return (finalCmd, completions, directive, default);
 }
 
+} partial class cobra_package {
+
 internal static bool helpOrVersionFlagPresent(ж<Command> Ꮡcmd) {
     ref var cmd = ref Ꮡcmd.DerefOrNull();
 
@@ -517,6 +541,8 @@ internal static (ж<pflag.Flag>, slice<@string>, @string, error) checkIfFlagComp
 
     return (flag, trimmedArgs, lastArg, default);
 }
+
+} partial class cobraᴛCommand {
 
 public static void InitDefaultCompletionCmd(this ж<Command> Ꮡc, params ꓸꓸꓸstring argsʗp) {
     var args = argsʗp.slice();
@@ -702,6 +728,8 @@ to your powershell profile.
 
     completionCmd.AddCommand(bash, zsh, fish, powershell);
 }
+
+} partial class cobra_package {
 
 internal static ж<pflag.Flag> findFlag(ж<Command> Ꮡcmd, @string name) {
     ref var cmd = ref Ꮡcmd.DerefOrNull();
