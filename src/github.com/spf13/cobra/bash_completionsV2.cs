@@ -13,7 +13,7 @@
 // limitations under the License.
 
 // Converted from Go source: "bash_completionsV2.go" in module github.com/spf13/cobra@v1.10.2.
-// Modified from the original by conversion to C# with go2cs 1.26.11.1.
+// Modified from the original by conversion to C# with go2cs 1.26.12.1.
 
 namespace go.github.com.spf13;
 
@@ -21,20 +21,15 @@ using bytes = bytes_package;
 using fmt = fmt_package;
 using io = io_package;
 using os = os_package;
-using static cobra_package;
 
 partial class cobra_package {
 
-} partial class cobraᴛCommand {
-
-internal static error genBashCompletion(this ref Command c, io.Writer w, bool includeDesc) {
+internal static error genBashCompletion⁔(/*this*/ ref Command c, io.Writer w, bool includeDesc) {
     var buf = @new<bytes.Buffer>();
     genBashComp(new bytes_BufferжStringWriter(buf), c.Name(), includeDesc);
     var (_, err) = buf.WriteTo(w);
     return err;
 }
-
-} partial class cobra_package {
 
 internal static void genBashComp(io.StringWriter buf, @string name, bool includeDesc) {
     @string compCmd = ShellCompRequestCmd;
@@ -476,28 +471,21 @@ fi
         activeHelpMarker));
 }
 
-} partial class cobraᴛCommand {
+internal static error GenBashCompletionFileV2⁔(/*this*/ ж<Command> Ꮡc, @string filename, bool includeDesc) { GoFrame ᒐ = default; try {
+    ref var c = ref Ꮡc.DerefOrNull();
 
-public static error GenBashCompletionFileV2(this ж<Command> Ꮡc, @string filename, bool includeDesc) {
-    GoFrame ᒐ = default;
-    try {
-        ref var c = ref Ꮡc.DerefOrNull();
-
-        var (outFile, err) = os.Create(filename);
-        if (err != nil) {
-            return err;
-        }
-        var outFileʗ1 = outFile;
-        defer(() => outFileʗ1.Close(), ref ᒐ);
-
-        return c.GenBashCompletionV2(new os.FileжWriter(outFile), includeDesc);
+    var (outFile, err) = os.Create(filename);
+    if (err != nil) {
+        return err;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+    var outFileʗ1 = outFile;
+    defer(() => outFileʗ1.Close(), ref ᒐ);
 
-public static error GenBashCompletionV2(this ref Command c, io.Writer w, bool includeDesc) {
+    return c.GenBashCompletionV2(new os.FileжWriter(outFile), includeDesc);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
+
+internal static error GenBashCompletionV2⁔(/*this*/ ref Command c, io.Writer w, bool includeDesc) {
     return c.genBashCompletion(w, includeDesc);
 }
 
-} // end cobraᴛCommand
+} // end cobra_package

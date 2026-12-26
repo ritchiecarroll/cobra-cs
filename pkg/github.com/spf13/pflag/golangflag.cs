@@ -3,7 +3,7 @@
 // license that can be found in the LICENSE file.
 
 // Converted from Go source: "golangflag.go" in module github.com/spf13/pflag@v1.0.9.
-// Modified from the original by conversion to C# with go2cs 1.26.11.1.
+// Modified from the original by conversion to C# with go2cs 1.26.12.1.
 
 namespace go.github.com.spf13;
 
@@ -12,7 +12,6 @@ using reflect = reflect_package;
 using strings = strings_package;
 using time = time_package;
 using flag = flag_package;
-using static pflag_package;
 
 partial class pflag_package {
 
@@ -35,7 +34,7 @@ partial interface goBoolFlag :
     bool IsBoolFlag();
 }
 
-internal static Value wrapFlagValue(goflag.Value v) {
+internal static partial Value wrapFlagValue(goflag.Value v) {
     var (pvΔ1, ok) = v._<Value>(ᐧ); if (ok) {
         return pvΔ1;
     }
@@ -53,30 +52,28 @@ internal static Value wrapFlagValue(goflag.Value v) {
     return new flagValueWrapperжValue(pv);
 }
 
-} partial class pflagᴛflagValueWrapper {
-
-internal static @string String(this ref flagValueWrapper v) {
+internal static partial @string String⁔(/*this*/ ref flagValueWrapper v) {
     return v.inner.String();
 }
 
-internal static error Set(this ref flagValueWrapper v, @string s) {
+internal static partial error Set⁔(/*this*/ ref flagValueWrapper v, @string s) {
     return v.inner.Set(s);
 }
 
-internal static @string Type(this ref flagValueWrapper v) {
+internal static @string Type⁔(/*this*/ ref flagValueWrapper v) {
     return v.flagType;
 }
 
-} partial class pflag_package {
-
-public static ж<Flag> PFlagFromGoFlag(ж<goflag.Flag> Ꮡgoflag) {
+public static partial ж<Flag> PFlagFromGoFlag(ж<goflag.Flag> Ꮡgoflag) {
     ref var goflagΔ1 = ref Ꮡgoflag.DerefOrNull();
 
+    var evalᴛ1 = wrapFlagValue(goflagΔ1.Value);
+    var evalᴛ2 = goflagΔ1.Value.String();
     var flag = Ꮡ(new Flag(
         Name: goflagΔ1.Name,
         Usage: goflagΔ1.Usage,
-        Value: wrapFlagValue(goflagΔ1.Value),
-        DefValue: goflagΔ1.Value.String()
+        Value: evalᴛ1,
+        DefValue: evalᴛ2
     ));
     if (len(flag.Name) == 1) {
         flag.Shorthand = flag.Name;
@@ -87,9 +84,7 @@ public static ж<Flag> PFlagFromGoFlag(ж<goflag.Flag> Ꮡgoflag) {
     return flag;
 }
 
-} partial class pflagᴛFlagSet {
-
-public static void AddGoFlag(this ж<FlagSet> Ꮡf, ж<goflag.Flag> Ꮡgoflag) {
+internal static void AddGoFlag⁔(/*this*/ ж<FlagSet> Ꮡf, ж<goflag.Flag> Ꮡgoflag) {
     ref var goflagΔ1 = ref Ꮡgoflag.DerefOrNull();
 
     if (Ꮡf.Lookup(goflagΔ1.Name) != nil) {
@@ -99,14 +94,14 @@ public static void AddGoFlag(this ж<FlagSet> Ꮡf, ж<goflag.Flag> Ꮡgoflag) {
     Ꮡf.AddFlag(newflag);
 }
 
-public static void AddGoFlagSet(this ж<FlagSet> Ꮡf, ж<goflag.FlagSet> ᏑnewSet) {
+internal static void AddGoFlagSet⁔(/*this*/ ж<FlagSet> Ꮡf, ж<goflag.FlagSet> ᏑnewSet) {
     ref var f = ref Ꮡf.DerefOrNull();
     ref var newSet = ref ᏑnewSet.DerefOrNull();
 
     if (ᏑnewSet == nil) {
         return;
     }
-    newSet.VisitAll((ж<goflag.Flag> goflagΔ1) => {
+    newSet.VisitAll([GoFunc("(*FlagSet).AddGoFlagSet.func1")] (ж<goflag.Flag> goflagΔ1) => {
         Ꮡf.AddGoFlag(goflagΔ1);
     });
     if (f.addedGoFlagSets == nil) {
@@ -115,8 +110,8 @@ public static void AddGoFlagSet(this ж<FlagSet> Ꮡf, ж<goflag.FlagSet> Ꮡnew
     f.addedGoFlagSets = append(f.addedGoFlagSets, ᏑnewSet);
 }
 
-public static void CopyToGoFlagSet(this ref FlagSet f, ж<goflag.FlagSet> newSet) {
-    f.VisitAll((ж<Flag> flag) => {
+internal static void CopyToGoFlagSet⁔(/*this*/ ref FlagSet f, ж<goflag.FlagSet> newSet) {
+    f.VisitAll([GoFunc("(*FlagSet).CopyToGoFlagSet.func1")] (ж<Flag> flag) => {
         @string usage = flag.Usage;
         if (flag.Deprecated != ""u8) {
             usage += " (DEPRECATED: "u8 + flag.Deprecated + ")"u8;
@@ -158,8 +153,6 @@ public static void CopyToGoFlagSet(this ref FlagSet f, ж<goflag.FlagSet> newSet
         }}
     });
 }
-
-} partial class pflag_package {
 
 public static error ParseSkippedFlags(slice<@string> osArgs, ж<goflag.FlagSet> goFlagSet) {
     slice<@string> skippedFlags = default;

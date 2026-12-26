@@ -1,12 +1,11 @@
 // Converted from Go source: "uint_slice.go" in module github.com/spf13/pflag@v1.0.9.
-// Modified from the original by conversion to C# with go2cs 1.26.11.1.
+// Modified from the original by conversion to C# with go2cs 1.26.12.1.
 
 namespace go.github.com.spf13;
 
 using fmt = fmt_package;
 using strconv = strconv_package;
 using strings = strings_package;
-using static pflag_package;
 
 partial class pflag_package {
 
@@ -22,9 +21,7 @@ internal static ж<uintSliceValue> newUintSliceValue(slice<nuint> val, ж<slice<
     return uisv;
 }
 
-} partial class pflagᴛuintSliceValue {
-
-internal static error Set(this ref uintSliceValue s, @string val) {
+internal static error Set⁔(/*this*/ ref uintSliceValue s, @string val) {
     var ss = strings.Split(val, ",");
     var @out = new slice<nuint>(len(ss));
     foreach (var (i, d) in range(ss)) {
@@ -43,11 +40,11 @@ internal static error Set(this ref uintSliceValue s, @string val) {
     return default;
 }
 
-internal static @string Type(this ref uintSliceValue s) {
+internal static @string Type⁔(/*this*/ ref uintSliceValue s) {
     return "uintSlice";
 }
 
-internal static @string String(this ref uintSliceValue s) {
+internal static @string String⁔(/*this*/ ref uintSliceValue s) {
     var @out = new slice<@string>(len(s.value.ValueSlot));
     foreach (var (i, d) in range(s.value.ValueSlot)) {
         @out[i] = fmt.Sprintf("%d"u8, d);
@@ -55,7 +52,7 @@ internal static @string String(this ref uintSliceValue s) {
     return "["u8 + strings.Join(@out, ",") + "]"u8;
 }
 
-internal static (nuint, error) fromString(this ref uintSliceValue s, @string val) {
+internal static (nuint, error) fromString⁔(/*this*/ ref uintSliceValue s, @string val) {
     var (t, err) = strconv.ParseUint(val, 10, 0);
     if (err != nil) {
         return (0, err);
@@ -63,11 +60,11 @@ internal static (nuint, error) fromString(this ref uintSliceValue s, @string val
     return ((nuint)t, default);
 }
 
-internal static @string toString(this ref uintSliceValue s, nuint val) {
+internal static @string toString⁔(/*this*/ ref uintSliceValue s, nuint val) {
     return fmt.Sprintf("%d"u8, val);
 }
 
-internal static error Append(this ref uintSliceValue s, @string val) {
+internal static error Append⁔(/*this*/ ref uintSliceValue s, @string val) {
     var (i, err) = s.fromString(val);
     if (err != nil) {
         return err;
@@ -76,7 +73,7 @@ internal static error Append(this ref uintSliceValue s, @string val) {
     return default;
 }
 
-internal static error Replace(this ref uintSliceValue s, slice<@string> val) {
+internal static error Replace⁔(/*this*/ ref uintSliceValue s, slice<@string> val) {
     var @out = new slice<nuint>(len(val));
     foreach (var (i, d) in range(val)) {
         error err = default;
@@ -89,15 +86,13 @@ internal static error Replace(this ref uintSliceValue s, slice<@string> val) {
     return default;
 }
 
-internal static slice<@string> GetSlice(this ref uintSliceValue s) {
+internal static slice<@string> GetSlice⁔(/*this*/ ref uintSliceValue s) {
     var @out = new slice<@string>(len(s.value.ValueSlot));
     foreach (var (i, d) in range(s.value.ValueSlot)) {
         @out[i] = s.toString(d);
     }
     return @out;
 }
-
-} partial class pflag_package {
 
 internal static (any, error) uintSliceConv(@string val) {
     val = strings.Trim(val, "[]");
@@ -116,9 +111,7 @@ internal static (any, error) uintSliceConv(@string val) {
     return (@out, default);
 }
 
-} partial class pflagᴛFlagSet {
-
-public static (slice<nuint>, error) GetUintSlice(this ж<FlagSet> Ꮡf, @string name) {
+internal static (slice<nuint>, error) GetUintSlice⁔(/*this*/ ж<FlagSet> Ꮡf, @string name) {
     var (val, err) = Ꮡf.getFlagType(name, "uintSlice", uintSliceConv);
     if (err != nil) {
         return (slice<nuint>([]), err);
@@ -126,39 +119,35 @@ public static (slice<nuint>, error) GetUintSlice(this ж<FlagSet> Ꮡf, @string 
     return (val._<slice<nuint>>(), default);
 }
 
-public static void UintSliceVar(this ж<FlagSet> Ꮡf, ж<slice<nuint>> p, @string name, slice<nuint> value, @string usage) {
+internal static partial void UintSliceVar⁔(/*this*/ ж<FlagSet> Ꮡf, ж<slice<nuint>> p, @string name, slice<nuint> value, @string usage) {
     Ꮡf.VarP(new uintSliceValueжValue(newUintSliceValue(value, p)), name, "", usage);
 }
 
-public static void UintSliceVarP(this ж<FlagSet> Ꮡf, ж<slice<nuint>> p, @string name, @string shorthand, slice<nuint> value, @string usage) {
+internal static partial void UintSliceVarP⁔(/*this*/ ж<FlagSet> Ꮡf, ж<slice<nuint>> p, @string name, @string shorthand, slice<nuint> value, @string usage) {
     Ꮡf.VarP(new uintSliceValueжValue(newUintSliceValue(value, p)), name, shorthand, usage);
 }
 
-} partial class pflag_package {
-
-public static void UintSliceVar(ж<slice<nuint>> p, @string name, slice<nuint> value, @string usage) {
-    CommandLine.VarP(new uintSliceValueжValue(newUintSliceValue(value, p)), name, "", usage);
+public static partial void UintSliceVar(ж<slice<nuint>> p, @string name, slice<nuint> value, @string usage) {
+    var evalᴛ1 = newUintSliceValue(value, p);
+    CommandLine.VarP(new uintSliceValueжValue(evalᴛ1), name, "", usage);
 }
 
-public static void UintSliceVarP(ж<slice<nuint>> p, @string name, @string shorthand, slice<nuint> value, @string usage) {
-    CommandLine.VarP(new uintSliceValueжValue(newUintSliceValue(value, p)), name, shorthand, usage);
+public static partial void UintSliceVarP(ж<slice<nuint>> p, @string name, @string shorthand, slice<nuint> value, @string usage) {
+    var evalᴛ1 = newUintSliceValue(value, p);
+    CommandLine.VarP(new uintSliceValueжValue(evalᴛ1), name, shorthand, usage);
 }
 
-} partial class pflagᴛFlagSet {
-
-public static ж<slice<nuint>> UintSlice(this ж<FlagSet> Ꮡf, @string name, slice<nuint> value, @string usage) {
+internal static ж<slice<nuint>> UintSlice⁔(/*this*/ ж<FlagSet> Ꮡf, @string name, slice<nuint> value, @string usage) {
     ref var p = ref heap<slice<nuint>>(slice<nuint>([]), out var Ꮡp);
     Ꮡf.UintSliceVarP(Ꮡp, name, "", value, usage);
     return Ꮡp;
 }
 
-public static ж<slice<nuint>> UintSliceP(this ж<FlagSet> Ꮡf, @string name, @string shorthand, slice<nuint> value, @string usage) {
+internal static ж<slice<nuint>> UintSliceP⁔(/*this*/ ж<FlagSet> Ꮡf, @string name, @string shorthand, slice<nuint> value, @string usage) {
     ref var p = ref heap<slice<nuint>>(slice<nuint>([]), out var Ꮡp);
     Ꮡf.UintSliceVarP(Ꮡp, name, shorthand, value, usage);
     return Ꮡp;
 }
-
-} partial class pflag_package {
 
 public static ж<slice<nuint>> UintSlice(@string name, slice<nuint> value, @string usage) {
     return CommandLine.UintSliceP(name, "", value, usage);

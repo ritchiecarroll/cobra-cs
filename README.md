@@ -1,7 +1,5 @@
 # cobra
 
-[![converted by go2cs](https://cdn.jsdelivr.net/gh/ritchiecarroll/go2cs@master/docs/images/go2cs-badge.svg)](https://go2cs.net)
-
 An unofficial C# conversion of the Go module [`github.com/spf13/cobra`](https://github.com/spf13/cobra), produced by [go2cs](https://github.com/ritchiecarroll/go2cs) as a proof of its third-party conversion path.
 
 This repository is not affiliated with or endorsed by The Cobra Authors, the maintainers of `github.com/spf13/cobra`, or the Go project. Go users should use the upstream module.
@@ -17,15 +15,15 @@ This repository is not affiliated with or endorsed by The Cobra Authors, the mai
 ## NuGet
 
 Published as [`nugetgo.github.com.spf13.cobra`](https://www.nuget.org/packages/nugetgo.github.com.spf13.cobra) 1.10.2,
-rebuilt as 1.10.2.3 from this repository's tag `nuget-1.10.2.3`. A rebuild of the same Go version adds a fourth,
+rebuilt as 1.10.2.4 from this repository's tag `nuget-1.10.2.4`. A rebuild of the same Go version adds a fourth,
 revision part: `1.10.2.N`, where N counts up from 1. The package holds one assembly per operating system, the module's
 root package: its Windows build differs from the others, so `lib/net10.0/` carries the Windows assembly and
 `runtimes/<rid>/lib/net10.0/` carries each runtime's. It depends on `nugetgo.github.com.spf13.pflag` and
 `nugetgo.github.com.inconshreveable.mousetrap`.
 
-unofficial go2cs C# conversion of github.com/spf13/cobra v1.10.2, built on the Go 1.26.11 standard library; not
+unofficial go2cs C# conversion of github.com/spf13/cobra v1.10.2, built on the Go 1.26.12 standard library; not
 affiliated with or endorsed by The Cobra Authors or the Go project. Security: the Go standard library this package is
-built on includes no Go security fixes released after Go 1.26.11; review before any production use.
+built on includes no Go security fixes released after Go 1.26.12; review before any production use.
 
 ## What is here
 
@@ -47,15 +45,15 @@ The tree is the converter's own: the cobra project reaches pflag's as `../../../
 
 ```
 cd src/github.com/spf13/cobra
-dotnet build github.com.spf13.cobra.csproj -c Release -p:GoStdLibVersion=1.26.11.1
+dotnet build github.com.spf13.cobra.csproj -c Release -p:GoStdLibVersion=1.26.12.1
 ```
 
-The restore takes the `go.*` packages from nuget.org and builds pflag from `pkg/`. `-p:GoStdLibVersion=1.26.11.1`
+The restore takes the `go.*` packages from nuget.org and builds pflag from `pkg/`. `-p:GoStdLibVersion=1.26.12.1`
 pins the go2cs standard-library release the package was built against; without it the build takes the newest `1.26.*`.
 
 ## Provenance
 
-Converted with `go2cs -recurse=nuget -platforms linux/amd64` at go2cs commit `ffaebde09e`: the go.* 1.26.11.1 release
+Converted with `go2cs -recurse=nuget -platforms linux/amd64` at go2cs commit `a2444c05ce`: the go.* 1.26.12.1 release
 record with two tools commits on top (the binary-compatibility guard's break-floor rule and the go2cs badge's image
 address), whose runtime and source generators it carries unchanged. Built and packed with the .NET SDK 10.0.403. The
 module's Go tests were converted and compared at the same commit, run without root's file-permission override: 405

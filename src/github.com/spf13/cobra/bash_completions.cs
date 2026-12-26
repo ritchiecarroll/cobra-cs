@@ -13,7 +13,7 @@
 // limitations under the License.
 
 // Converted from Go source: "bash_completions.go" in module github.com/spf13/cobra@v1.10.2.
-// Modified from the original by conversion to C# with go2cs 1.26.11.1.
+// Modified from the original by conversion to C# with go2cs 1.26.12.1.
 
 namespace go.github.com.spf13;
 
@@ -25,7 +25,6 @@ using sort = sort_package;
 using strings = strings_package;
 using pflag = go.github.com.spf13.pflag_package;
 using go.github.com.spf13;
-using static cobra_package;
 
 partial class cobra_package {
 
@@ -547,21 +546,19 @@ internal static void writeLocalNonPersistentFlag(io.StringWriter buf, ref pflag.
     }
 }
 
-internal static void prepareCustomAnnotationsForFlags(ж<Command> cmd) {
-    GoFrame ᒐ = default;
-    try {
-        flagCompletionMutex.RLock();
-        defer(flagCompletionMutex.RUnlock, ref ᒐ);
-        foreach (var (flag, _) in flagCompletionFunctions) {
-            if (flag.Annotations == nil) {
-                flag.Annotations = new map<@string, slice<@string>>{};
-            }
-            flag.Annotations[BashCompCustom] = slice<@string>([fmt.Sprintf("__%[1]s_handle_go_custom_completion"u8, cmd.Root().Name())]);
+internal static void prepareCustomAnnotationsForFlags(ж<Command> cmd) { GoFrame ᒐ = default; try {
+    flagCompletionMutex.RLock();
+    defer(flagCompletionMutex.RUnlock, ref ᒐ);
+    foreach (var (flag, _) in flagCompletionFunctions) {
+        if (flag.Annotations == nil) {
+            flag.Annotations = new map<@string, slice<@string>>{};
         }
+        var evalᴛ1 = cmd.Root();
+        var evalᴛ2 = evalᴛ1.Name();
+        var evalᴛ3 = fmt.Sprintf("__%[1]s_handle_go_custom_completion"u8, evalᴛ2);
+        flag.Annotations[BashCompCustom] = slice<@string>([evalᴛ3]);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-}
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } }
 
 // Hoisted @string literals (single allocation; Go keeps these in RODATA)
 internal static readonly @string flagsTwoWordFlagsLocalˢ = """
@@ -586,7 +583,7 @@ internal static void writeFlags(io.StringWriter buf, ж<Command> Ꮡcmd) {
 
     var localNonPersistentFlags = Ꮡcmd.LocalNonPersistentFlags();
     var localNonPersistentFlagsʗ1 = localNonPersistentFlags;
-    Ꮡcmd.NonInheritedFlags().VisitAll((ж<pflag.Flag> flag) => {
+    Ꮡcmd.NonInheritedFlags().VisitAll([GoFunc("writeFlags.func1")] (ж<pflag.Flag> flag) => {
         if (nonCompletableFlag(ref (flag).DerefOrNull())) {
             return;
         }
@@ -598,7 +595,7 @@ internal static void writeFlags(io.StringWriter buf, ж<Command> Ꮡcmd) {
             writeLocalNonPersistentFlag(buf, ref (flag).DerefOrNull());
         }
     });
-    Ꮡcmd.InheritedFlags().VisitAll((ж<pflag.Flag> flag) => {
+    Ꮡcmd.InheritedFlags().VisitAll([GoFunc("writeFlags.func2")] (ж<pflag.Flag> flag) => {
         if (nonCompletableFlag(ref (flag).DerefOrNull())) {
             return;
         }
@@ -614,7 +611,7 @@ internal static void writeFlags(io.StringWriter buf, ж<Command> Ꮡcmd) {
 internal static void writeRequiredFlag(io.StringWriter buf, ж<Command> cmd) {
     WriteStringAndCheck(buf, "    must_have_one_flag=()\n");
     var flags = cmd.NonInheritedFlags();
-    flags.VisitAll((ж<pflag.Flag> flag) => {
+    flags.VisitAll([GoFunc("writeRequiredFlag.func1")] (ж<pflag.Flag> flag) => {
         if (nonCompletableFlag(ref (flag).DerefOrNull())) {
             return;
         }
@@ -704,9 +701,7 @@ internal static void gen(io.StringWriter buf, ж<Command> Ꮡcmd) {
     WriteStringAndCheck(buf, "}\n\n");
 }
 
-} partial class cobraᴛCommand {
-
-public static error GenBashCompletion(this ж<Command> Ꮡc, io.Writer w) {
+internal static error GenBashCompletion⁔(/*this*/ ж<Command> Ꮡc, io.Writer w) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     var buf = @new<bytes.Buffer>();
@@ -721,28 +716,19 @@ public static error GenBashCompletion(this ж<Command> Ꮡc, io.Writer w) {
     return err;
 }
 
-} partial class cobra_package {
-
 internal static bool nonCompletableFlag(ref pflag.Flag flag) {
     return flag.Hidden || len(flag.Deprecated) > 0;
 }
 
-} partial class cobraᴛCommand {
-
-public static error GenBashCompletionFile(this ж<Command> Ꮡc, @string filename) {
-    GoFrame ᒐ = default;
-    try {
-        var (outFile, err) = os.Create(filename);
-        if (err != nil) {
-            return err;
-        }
-        var outFileʗ1 = outFile;
-        defer(() => outFileʗ1.Close(), ref ᒐ);
-
-        return Ꮡc.GenBashCompletion(new os.FileжWriter(outFile));
+internal static error GenBashCompletionFile⁔(/*this*/ ж<Command> Ꮡc, @string filename) { GoFrame ᒐ = default; try {
+    var (outFile, err) = os.Create(filename);
+    if (err != nil) {
+        return err;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+    var outFileʗ1 = outFile;
+    defer(() => outFileʗ1.Close(), ref ᒐ);
 
-} // end cobraᴛCommand
+    return Ꮡc.GenBashCompletion(new os.FileжWriter(outFile));
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
+
+} // end cobra_package

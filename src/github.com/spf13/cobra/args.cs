@@ -13,16 +13,17 @@
 // limitations under the License.
 
 // Converted from Go source: "args.go" in module github.com/spf13/cobra@v1.10.2.
-// Modified from the original by conversion to C# with go2cs 1.26.11.1.
+// Modified from the original by conversion to C# with go2cs 1.26.12.1.
 
 namespace go.github.com.spf13;
 
 using fmt = fmt_package;
 using strings = strings_package;
+using ꓸꓸꓸPositionalArgs = variadic<cobra_package.PositionalArgs>;
 
 partial class cobra_package {
 
-// type PositionalArgs is a methodless func type — rendered inline as its base delegate
+public delegate error PositionalArgs(ж<Command> cmd, slice<@string> args);
 
 internal static error legacyArgs(ж<Command> Ꮡcmd, slice<@string> args) {
     ref var cmd = ref Ꮡcmd.DerefOrNull();
@@ -32,7 +33,9 @@ internal static error legacyArgs(ж<Command> Ꮡcmd, slice<@string> args) {
     }
 
     if (!cmd.HasParent() && len(args) > 0) {
-        return fmt.Errorf("unknown command %q for %q%s"u8, args[0], cmd.CommandPath(), cmd.findSuggestions(args[0]));
+        var evalᴛ1 = cmd.CommandPath();
+        var evalᴛ2 = cmd.findSuggestions(args[0]);
+        return fmt.Errorf("unknown command %q for %q%s"u8, args[0], evalᴛ1, evalᴛ2);
     }
     return default;
 }
@@ -41,7 +44,8 @@ public static error NoArgs(ж<Command> Ꮡcmd, slice<@string> args) {
     ref var cmd = ref Ꮡcmd.DerefOrNull();
 
     if (len(args) > 0) {
-        return fmt.Errorf("unknown command %q for %q"u8, args[0], cmd.CommandPath());
+        var evalᴛ1 = cmd.CommandPath();
+        return fmt.Errorf("unknown command %q for %q"u8, args[0], evalᴛ1);
     }
     return default;
 }
@@ -68,8 +72,8 @@ public static error ArbitraryArgs(ж<Command> cmd, slice<@string> args) {
     return default;
 }
 
-public static Func<ж<Command>, slice<@string>, error> MinimumNArgs(nint n) {
-    return error (ж<Command> cmd, slice<@string> args) => {
+public static PositionalArgs MinimumNArgs(nint n) {
+    return [GoFunc("MinimumNArgs.func1")] error (ж<Command> cmd, slice<@string> args) => {
         if (len(args) < n) {
             return fmt.Errorf("requires at least %d arg(s), only received %d"u8, n, len(args));
         }
@@ -77,8 +81,8 @@ public static Func<ж<Command>, slice<@string>, error> MinimumNArgs(nint n) {
     };
 }
 
-public static Func<ж<Command>, slice<@string>, error> MaximumNArgs(nint n) {
-    return error (ж<Command> cmd, slice<@string> args) => {
+public static PositionalArgs MaximumNArgs(nint n) {
+    return [GoFunc("MaximumNArgs.func1")] error (ж<Command> cmd, slice<@string> args) => {
         if (len(args) > n) {
             return fmt.Errorf("accepts at most %d arg(s), received %d"u8, n, len(args));
         }
@@ -86,8 +90,8 @@ public static Func<ж<Command>, slice<@string>, error> MaximumNArgs(nint n) {
     };
 }
 
-public static Func<ж<Command>, slice<@string>, error> ExactArgs(nint n) {
-    return error (ж<Command> cmd, slice<@string> args) => {
+public static PositionalArgs ExactArgs(nint n) {
+    return [GoFunc("ExactArgs.func1")] error (ж<Command> cmd, slice<@string> args) => {
         if (len(args) != n) {
             return fmt.Errorf("accepts %d arg(s), received %d"u8, n, len(args));
         }
@@ -95,8 +99,8 @@ public static Func<ж<Command>, slice<@string>, error> ExactArgs(nint n) {
     };
 }
 
-public static Func<ж<Command>, slice<@string>, error> RangeArgs(nint min, nint max) {
-    return error (ж<Command> cmd, slice<@string> args) => {
+public static PositionalArgs RangeArgs(nint min, nint max) {
+    return [GoFunc("RangeArgs.func1")] error (ж<Command> cmd, slice<@string> args) => {
         if (len(args) < min || len(args) > max) {
             return fmt.Errorf("accepts between %d and %d arg(s), received %d"u8, min, max, len(args));
         }
@@ -104,11 +108,11 @@ public static Func<ж<Command>, slice<@string>, error> RangeArgs(nint min, nint 
     };
 }
 
-public static Func<ж<Command>, slice<@string>, error> MatchAll(params Span<Func<ж<Command>, slice<@string>, error>> pargsʗp) {
+public static PositionalArgs MatchAll(params ꓸꓸꓸPositionalArgs pargsʗp) {
     var pargs = pargsʗp.slice();
 
     var pargsʗ1 = pargs;
-    return error (ж<Command> cmd, slice<@string> args) => {
+    return [GoFunc("MatchAll.func1")] error (ж<Command> cmd, slice<@string> args) => {
         foreach (var (_, parg) in range(pargsʗ1)) {
             var err = parg(cmd, args); if (err != nil) {
                 return err;
@@ -118,8 +122,8 @@ public static Func<ж<Command>, slice<@string>, error> MatchAll(params Span<Func
     };
 }
 
-public static Func<ж<Command>, slice<@string>, error> ExactValidArgs(nint n) {
-    return MatchAll(ExactArgs(n), OnlyValidArgs);
+public static PositionalArgs ExactValidArgs(nint n) {
+    return MatchAll(ExactArgs(n), new PositionalArgs(OnlyValidArgs));
 }
 
 } // end cobra_package

@@ -1,10 +1,9 @@
 // Converted from Go source: "errors.go" in module github.com/spf13/pflag@v1.0.9.
-// Modified from the original by conversion to C# with go2cs 1.26.11.1.
+// Modified from the original by conversion to C# with go2cs 1.26.12.1.
 
 namespace go.github.com.spf13;
 
 using fmt = fmt_package;
-using static pflag_package;
 
 partial class pflag_package {
 
@@ -22,9 +21,7 @@ partial struct NotExistError {
     internal notExistErrorMessageType messageType;
 }
 
-} partial class pflagᴛNotExistError {
-
-public static @string Error(this ref NotExistError e) {
+internal static @string Error⁔(/*this*/ ref NotExistError e) {
     switch (e.messageType) {
     case var ᴛ when ᴛ == flagNotExistMessage: {
         return fmt.Sprintf("flag %q does not exist"u8, e.name);
@@ -46,15 +43,13 @@ public static @string Error(this ref NotExistError e) {
     throw panic(fmt.Errorf("unknown flagNotExistErrorMessageType: %v"u8, e.messageType));
 }
 
-public static @string GetSpecifiedName(this ref NotExistError e) {
+internal static @string GetSpecifiedName⁔(/*this*/ ref NotExistError e) {
     return e.name;
 }
 
-public static @string GetSpecifiedShortnames(this ref NotExistError e) {
+internal static @string GetSpecifiedShortnames⁔(/*this*/ ref NotExistError e) {
     return e.specifiedShorthands;
 }
-
-} partial class pflag_package {
 
 partial struct ValueRequiredError {
     internal ж<Flag> flag;
@@ -62,9 +57,7 @@ partial struct ValueRequiredError {
     internal @string specifiedShorthands;
 }
 
-} partial class pflagᴛValueRequiredError {
-
-public static @string Error(this ref ValueRequiredError e) {
+internal static @string Error⁔(/*this*/ ref ValueRequiredError e) {
     if (len(e.specifiedShorthands) > 0) {
         var c = (rune)e.specifiedName[0];
         return fmt.Sprintf("flag needs an argument: %q in -%s"u8, c, e.specifiedShorthands);
@@ -73,19 +66,17 @@ public static @string Error(this ref ValueRequiredError e) {
     return fmt.Sprintf("flag needs an argument: --%s"u8, e.specifiedName);
 }
 
-public static ж<Flag> GetFlag(this ref ValueRequiredError e) {
+internal static ж<Flag> GetFlag⁔(/*this*/ ref ValueRequiredError e) {
     return e.flag;
 }
 
-public static @string GetSpecifiedName(this ref ValueRequiredError e) {
+internal static @string GetSpecifiedName⁔(/*this*/ ref ValueRequiredError e) {
     return e.specifiedName;
 }
 
-public static @string GetSpecifiedShortnames(this ref ValueRequiredError e) {
+internal static @string GetSpecifiedShortnames⁔(/*this*/ ref ValueRequiredError e) {
     return e.specifiedShorthands;
 }
-
-} partial class pflag_package {
 
 partial struct InvalidValueError {
     internal ж<Flag> flag;
@@ -93,9 +84,7 @@ partial struct InvalidValueError {
     internal error cause;
 }
 
-} partial class pflagᴛInvalidValueError {
-
-public static @string Error(this ref InvalidValueError e) {
+internal static @string Error⁔(/*this*/ ref InvalidValueError e) {
     var flag = e.flag;
     @string flagName = default;
     if (flag.Shorthand != ""u8 && flag.ShorthandDeprecated == ""u8) {
@@ -106,32 +95,28 @@ public static @string Error(this ref InvalidValueError e) {
     return fmt.Sprintf("invalid argument %q for %q flag: %v"u8, e.value, flagName, e.cause);
 }
 
-public static error Unwrap(this ref InvalidValueError e) {
+internal static error Unwrap⁔(/*this*/ ref InvalidValueError e) {
     return e.cause;
 }
 
-public static ж<Flag> GetFlag(this ref InvalidValueError e) {
+internal static ж<Flag> GetFlag⁔(/*this*/ ref InvalidValueError e) {
     return e.flag;
 }
 
-public static @string GetValue(this ref InvalidValueError e) {
+internal static @string GetValue⁔(/*this*/ ref InvalidValueError e) {
     return e.value;
 }
-
-} partial class pflag_package {
 
 partial struct InvalidSyntaxError {
     internal @string specifiedFlag;
 }
 
-} partial class pflagᴛInvalidSyntaxError {
-
-public static @string Error(this ref InvalidSyntaxError e) {
+internal static @string Error⁔(/*this*/ ref InvalidSyntaxError e) {
     return fmt.Sprintf("bad flag syntax: %s"u8, e.specifiedFlag);
 }
 
-public static @string GetSpecifiedFlag(this ref InvalidSyntaxError e) {
+internal static @string GetSpecifiedFlag⁔(/*this*/ ref InvalidSyntaxError e) {
     return e.specifiedFlag;
 }
 
-} // end pflagᴛInvalidSyntaxError
+} // end pflag_package

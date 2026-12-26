@@ -13,7 +13,7 @@
 // limitations under the License.
 
 // Converted from Go source: "completions.go" in module github.com/spf13/cobra@v1.10.2.
-// Modified from the original by conversion to C# with go2cs 1.26.11.1.
+// Modified from the original by conversion to C# with go2cs 1.26.12.1.
 
 global using Completion = go.@string;
 global using CompletionFunc = System.Func<go.ж<go.github.com.spf13.cobra_package.Command>, go.slice<go.@string>, go.@string, (go.slice<go.@string>, go.github.com.spf13.cobra_package.ShellCompDirective)>;
@@ -30,8 +30,7 @@ using pflag = go.github.com.spf13.pflag_package;
 using fs = go.io.fs_package;
 using go.github.com.spf13;
 using io = io_package;
-using ꓸꓸꓸstring = Span<@string>;
-using static cobra_package;
+using ꓸꓸꓸstring = variadic<@string>;
 
 partial class cobra_package {
 
@@ -49,13 +48,9 @@ partial struct flagCompError {
     internal @string flagName;
 }
 
-} partial class cobraᴛflagCompError {
-
-internal static @string Error(this ref flagCompError e) {
+internal static @string Error⁔(/*this*/ ref flagCompError e) {
     return "Subcommand '"u8 + e.subCommand + "' does not support flag '"u8 + e.flagName + "'"u8;
 }
-
-} partial class cobra_package {
 
 public static ShellCompDirective ShellCompDirectiveError => /* 1 << iota */ 1;
 public static ShellCompDirective ShellCompDirectiveNoSpace => 2;
@@ -79,15 +74,11 @@ partial struct CompletionOptions {
     public ж<ShellCompDirective> DefaultShellCompDirective;
 }
 
-} partial class cobraᴛCompletionOptions {
-
-public static void SetDefaultShellCompDirective(this ref CompletionOptions receiver, ShellCompDirective directiveʗp) {
+internal static void SetDefaultShellCompDirective⁔(/*this*/ ref CompletionOptions receiver, ShellCompDirective directiveʗp) {
     ref var directive = ref heap(directiveʗp, out var Ꮡdirective);
 
     receiver.DefaultShellCompDirective = Ꮡdirective;
 }
-
-} partial class cobra_package {
 
 public static Completion CompletionWithDesc(@string choice, @string description) {
     return choice + "\t"u8 + description;
@@ -99,52 +90,38 @@ public static (slice<Completion>, ShellCompDirective) NoFileCompletions(ж<Comma
 
 public static CompletionFunc FixedCompletions(slice<Completion> choices, ShellCompDirective directive) {
     var choicesʗ1 = choices;
-    return (ж<Command> cmd, slice<@string> args, @string toComplete) => (choicesʗ1, directive);
+    return [GoFunc("FixedCompletions.func1")] (ж<Command> cmd, slice<@string> args, @string toComplete) => (choicesʗ1, directive);
 }
 
-} partial class cobraᴛCommand {
-
-public static error RegisterFlagCompletionFunc(this ж<Command> Ꮡc, @string flagName, CompletionFunc f) {
-    GoFrame ᒐ = default;
-    try {
-        var flag = Ꮡc.Flag(flagName);
-        if (flag == nil) {
-            return fmt.Errorf("RegisterFlagCompletionFunc: flag '%s' does not exist"u8, flagName);
-        }
-        flagCompletionMutex.Lock();
-        defer(flagCompletionMutex.Unlock, ref ᒐ);
-
-        var (_, exists) = flagCompletionFunctions[flag, ꟷ]; if (exists) {
-            return fmt.Errorf("RegisterFlagCompletionFunc: flag '%s' already registered"u8, flagName);
-        }
-        flagCompletionFunctions[flag] = f;
-        return default;
+internal static error RegisterFlagCompletionFunc⁔(/*this*/ ж<Command> Ꮡc, @string flagName, CompletionFunc f) { GoFrame ᒐ = default; try {
+    var flag = Ꮡc.Flag(flagName);
+    if (flag == nil) {
+        return fmt.Errorf("RegisterFlagCompletionFunc: flag '%s' does not exist"u8, flagName);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+    flagCompletionMutex.Lock();
+    defer(flagCompletionMutex.Unlock, ref ᒐ);
 
-public static (CompletionFunc, bool) GetFlagCompletionFunc(this ж<Command> Ꮡc, @string flagName) {
-    GoFrame ᒐ = default;
-    try {
-        var flag = Ꮡc.Flag(flagName);
-        if (flag == nil) {
-            return (default, false);
-        }
-
-        flagCompletionMutex.RLock();
-        defer(flagCompletionMutex.RUnlock, ref ᒐ);
-
-        var (completionFunc, exists) = flagCompletionFunctions[flag, ꟷ];
-        return (completionFunc, exists);
+    var (_, exists) = flagCompletionFunctions[flag, ꟷ]; if (exists) {
+        return fmt.Errorf("RegisterFlagCompletionFunc: flag '%s' already registered"u8, flagName);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+    flagCompletionFunctions[flag] = f;
+    return default;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
-} partial class cobraᴛShellCompDirective {
+internal static (CompletionFunc, bool) GetFlagCompletionFunc⁔(/*this*/ ж<Command> Ꮡc, @string flagName) { GoFrame ᒐ = default; try {
+    var flag = Ꮡc.Flag(flagName);
+    if (flag == nil) {
+        return (default, false);
+    }
 
-internal static @string @string(this ShellCompDirective d) {
+    flagCompletionMutex.RLock();
+    defer(flagCompletionMutex.RUnlock, ref ᒐ);
+
+    var (completionFunc, exists) = flagCompletionFunctions[flag, ꟷ];
+    return (completionFunc, exists);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
+
+internal static @string string⁔(/*this*/ ShellCompDirective d) {
     var directivesᴷ = new stackAppend<@string>();
 
     slice<@string> directives = default;
@@ -176,9 +153,7 @@ internal static @string @string(this ShellCompDirective d) {
     return strings.Join(directives, ", ");
 }
 
-} partial class cobraᴛCommand {
-
-internal static void initCompleteCmd(this ж<Command> Ꮡc, slice<@string> args) {
+internal static void initCompleteCmd⁔(/*this*/ ж<Command> Ꮡc, slice<@string> args) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     var completeCmd = Ꮡ(new Command(
@@ -191,7 +166,7 @@ internal static void initCompleteCmd(this ж<Command> Ꮡc, slice<@string> args)
         Short: "Request shell completion choices for the specified command-line",
         Long: fmt.Sprintf("%[2]s is a special command that is used by the shell completion logic\n%[1]s"u8,
             "to request completion choices for the specified command-line.", ShellCompRequestCmd),
-        Run: (ж<Command> cmd, slice<@string> argsΔ1) => {
+        Run: [GoFunc("(*Command).initCompleteCmd.func1")] (ж<Command> cmd, slice<@string> argsΔ1) => {
             var (finalCmd, completions, directive, errΔ1) = cmd.getCompletions(argsΔ1);
             if (errΔ1 != nil) {
                 CompErrorln(errΔ1.Error());
@@ -234,15 +209,11 @@ internal static void initCompleteCmd(this ж<Command> Ꮡc, slice<@string> args)
     }
 }
 
-} partial class cobra_package {
-
 partial interface SliceValue {
     slice<@string> GetSlice();
 }
 
-} partial class cobraᴛCommand {
-
-internal static (ж<Command>, slice<Completion>, ShellCompDirective, error) getCompletions(this ж<Command> Ꮡc, slice<@string> args) {
+internal static (ж<Command>, slice<Completion>, ShellCompDirective, error) getCompletions⁔(/*this*/ ж<Command> Ꮡc, slice<@string> args) {
     ref var c = ref Ꮡc.DerefOrNull();
     var finalArgsᴷ = new stackAppend<@string>();
 
@@ -324,21 +295,22 @@ internal static (ж<Command>, slice<Completion>, ShellCompDirective, error) getC
         completions = completeRequireFlags(finalCmd, toComplete);
 
         if (len(completions) == 0) {
-            void doCompleteFlags(ж<pflag.Flag> flagΔ1) {
+            [GoFunc("(*Command).getCompletions.func1")] void doCompleteFlags(ж<pflag.Flag> flagΔ1) {
                 var (_, acceptsMultiple) = (~flagΔ1).Value._<SliceValue>(ᐧ);
                 acceptsMultiple = acceptsMultiple || strings.Contains((~flagΔ1).Value.Type(), "Slice") || strings.Contains((~flagΔ1).Value.Type(), "Array") || strings.HasPrefix((~flagΔ1).Value.Type(), "stringTo");
 
                 if (!flagΔ1.Changed || acceptsMultiple) {
-                    Ꮡcompletions.ValueSlot = appendꓸꓸꓸ(Ꮡcompletions.ValueSlot, getFlagNameCompletions(ref (flagΔ1).DerefOrNull(), toComplete));
+                    var evalᴛ1 = getFlagNameCompletions(ref (flagΔ1).DerefOrNull(), toComplete);
+                    Ꮡcompletions.ValueSlot = appendꓸꓸꓸ(Ꮡcompletions.ValueSlot, evalᴛ1);
                 }
             }
 
             var doCompleteFlagsʗ1 = doCompleteFlags;
-            finalCmd.InheritedFlags().VisitAll((ж<pflag.Flag> flagΔ2) => {
+            finalCmd.InheritedFlags().VisitAll([GoFunc("(*Command).getCompletions.func2")] (ж<pflag.Flag> flagΔ2) => {
                 doCompleteFlagsʗ1(flagΔ2);
             });
             var doCompleteFlagsʗ2 = doCompleteFlags;
-            finalCmd.NonInheritedFlags().VisitAll((ж<pflag.Flag> flagΔ3) => {
+            finalCmd.NonInheritedFlags().VisitAll([GoFunc("(*Command).getCompletions.func3")] (ж<pflag.Flag> flagΔ3) => {
                 doCompleteFlagsʗ2(flagΔ3);
             });
         }
@@ -365,7 +337,7 @@ internal static (ж<Command>, slice<Completion>, ShellCompDirective, error) getC
             if (!finalCmd.Root().TraverseChildren) {
                 var localNonPersistentFlags = finalCmd.LocalNonPersistentFlags();
                 var localNonPersistentFlagsʗ1 = localNonPersistentFlags;
-                finalCmd.NonInheritedFlags().VisitAll((ж<pflag.Flag> flagΔ4) => {
+                finalCmd.NonInheritedFlags().VisitAll([GoFunc("(*Command).getCompletions.func4")] (ж<pflag.Flag> flagΔ4) => {
                     if (localNonPersistentFlagsʗ1.Lookup(flagΔ4.Name) != nil && flagΔ4.Changed) {
                         foundLocalNonPersistentFlag = true;
                     }
@@ -376,14 +348,17 @@ internal static (ж<Command>, slice<Completion>, ShellCompDirective, error) getC
                 foreach (var (_, subCmd) in range(finalCmd.Commands())) {
                     if (subCmd.IsAvailableCommand() || subCmd == finalCmd.helpCommand) {
                         if (strings.HasPrefix(subCmd.Name(), toComplete)) {
-                            completions = append(completions, CompletionWithDesc(subCmd.Name(), subCmd.Short));
+                            var evalᴛ2 = subCmd.Name();
+                            var evalᴛ3 = CompletionWithDesc(evalᴛ2, subCmd.Short);
+                            completions = append(completions, evalᴛ3);
                         }
                         directive = ShellCompDirectiveNoFileComp;
                     }
                 }
             }
 
-            completions = appendꓸꓸꓸ(completions, completeRequireFlags(finalCmd, toComplete));
+            var evalᴛ4 = completeRequireFlags(finalCmd, toComplete);
+            completions = appendꓸꓸꓸ(completions, evalᴛ4);
 
             if (len(finalCmd.ValidArgs) > 0) {
                 if (len(finalArgs) == 0) {
@@ -425,8 +400,6 @@ internal static (ж<Command>, slice<Completion>, ShellCompDirective, error) getC
     return (finalCmd, completions, directive, default);
 }
 
-} partial class cobra_package {
-
 internal static bool helpOrVersionFlagPresent(ж<Command> Ꮡcmd) {
     ref var cmd = ref Ꮡcmd.DerefOrNull();
 
@@ -461,20 +434,21 @@ internal static slice<Completion> getFlagNameCompletions(ref pflag.Flag flag, @s
 internal static slice<Completion> completeRequireFlags(ж<Command> finalCmd, @string toComplete) {
     ref var completions = ref heap<slice<Completion>>(out var Ꮡcompletions);
 
-    void doCompleteRequiredFlags(ж<pflag.Flag> flag) {
+    [GoFunc("completeRequireFlags.func1")] void doCompleteRequiredFlags(ж<pflag.Flag> flag) {
         var (_, present) = flag.Annotations[BashCompOneRequiredFlag, ꟷ]; if (present) {
             if (!flag.Changed) {
-                Ꮡcompletions.ValueSlot = appendꓸꓸꓸ(Ꮡcompletions.ValueSlot, getFlagNameCompletions(ref (flag).DerefOrNull(), toComplete));
+                var evalᴛ1 = getFlagNameCompletions(ref (flag).DerefOrNull(), toComplete);
+                Ꮡcompletions.ValueSlot = appendꓸꓸꓸ(Ꮡcompletions.ValueSlot, evalᴛ1);
             }
         }
     }
 
     var doCompleteRequiredFlagsʗ1 = doCompleteRequiredFlags;
-    finalCmd.InheritedFlags().VisitAll((ж<pflag.Flag> flag) => {
+    finalCmd.InheritedFlags().VisitAll([GoFunc("completeRequireFlags.func2")] (ж<pflag.Flag> flag) => {
         doCompleteRequiredFlagsʗ1(flag);
     });
     var doCompleteRequiredFlagsʗ2 = doCompleteRequiredFlags;
-    finalCmd.NonInheritedFlags().VisitAll((ж<pflag.Flag> flag) => {
+    finalCmd.NonInheritedFlags().VisitAll([GoFunc("completeRequireFlags.func3")] (ж<pflag.Flag> flag) => {
         doCompleteRequiredFlagsʗ2(flag);
     });
 
@@ -542,9 +516,7 @@ internal static (ж<pflag.Flag>, slice<@string>, @string, error) checkIfFlagComp
     return (flag, trimmedArgs, lastArg, default);
 }
 
-} partial class cobraᴛCommand {
-
-public static void InitDefaultCompletionCmd(this ж<Command> Ꮡc, params ꓸꓸꓸstring argsʗp) {
+internal static void InitDefaultCompletionCmd⁔(/*this*/ ж<Command> Ꮡc, params ꓸꓸꓸstring argsʗp) {
     var args = argsʗp.slice();
     ref var c = ref Ꮡc.DerefOrNull();
 
@@ -576,7 +548,7 @@ Generate the autocompletion script for %[1]s for the specified shell.
 See each sub-command's help for details on how to use the generated script.
 
 """u8.Raw(), Ꮡc.Root().Name()),
-        Args: new Func<ж<Command>, slice<@string>, error>(NoArgs),
+        Args: new PositionalArgs(NoArgs),
         ValidArgsFunction: NoFileCompletions,
         Hidden: c.CompletionOptions.HiddenDefaultCmd,
         GroupID: c.completionCommandGroupID
@@ -621,10 +593,10 @@ To load completions for every new session, execute once:
 You will need to start a new shell for this setup to take effect.
 
 """u8.Raw(), Ꮡc.Root().Name()),
-        Args: new Func<ж<Command>, slice<@string>, error>(NoArgs),
+        Args: new PositionalArgs(NoArgs),
         DisableFlagsInUseLine: true,
         ValidArgsFunction: NoFileCompletions,
-        RunE: (ж<Command> cmd, slice<@string> argsΔ1) => cmd.Root().GenBashCompletionV2(outʗ1, !ᏑnoDesc.Value)
+        RunE: [GoFunc("(*Command).InitDefaultCompletionCmd.func1")] (ж<Command> cmd, slice<@string> argsΔ1) => cmd.Root().GenBashCompletionV2(outʗ1, !ᏑnoDesc.Value)
     ));
     if (haveNoDescFlag) {
         bash.Flags().BoolVar(ᏑnoDesc, compCmdNoDescFlagName, compCmdNoDescFlagDefault, compCmdNoDescFlagDesc);
@@ -659,9 +631,9 @@ To load completions for every new session, execute once:
 You will need to start a new shell for this setup to take effect.
 
 """u8.Raw(), Ꮡc.Root().Name()),
-        Args: new Func<ж<Command>, slice<@string>, error>(NoArgs),
+        Args: new PositionalArgs(NoArgs),
         ValidArgsFunction: NoFileCompletions,
-        RunE: (ж<Command> cmd, slice<@string> argsΔ2) => {
+        RunE: [GoFunc("(*Command).InitDefaultCompletionCmd.func2")] (ж<Command> cmd, slice<@string> argsΔ2) => {
             if (ᏑnoDesc.Value) {
                 return cmd.Root().GenZshCompletionNoDesc(outʗ2);
             }
@@ -690,9 +662,9 @@ To load completions for every new session, execute once:
 You will need to start a new shell for this setup to take effect.
 
 """u8.Raw(), Ꮡc.Root().Name()),
-        Args: new Func<ж<Command>, slice<@string>, error>(NoArgs),
+        Args: new PositionalArgs(NoArgs),
         ValidArgsFunction: NoFileCompletions,
-        RunE: (ж<Command> cmd, slice<@string> argsΔ3) => cmd.Root().GenFishCompletion(outʗ3, !ᏑnoDesc.Value)
+        RunE: [GoFunc("(*Command).InitDefaultCompletionCmd.func3")] (ж<Command> cmd, slice<@string> argsΔ3) => cmd.Root().GenFishCompletion(outʗ3, !ᏑnoDesc.Value)
     ));
     if (haveNoDescFlag) {
         fish.Flags().BoolVar(ᏑnoDesc, compCmdNoDescFlagName, compCmdNoDescFlagDefault, compCmdNoDescFlagDesc);
@@ -713,9 +685,9 @@ To load completions for every new session, add the output of the above command
 to your powershell profile.
 
 """u8.Raw(), Ꮡc.Root().Name()),
-        Args: new Func<ж<Command>, slice<@string>, error>(NoArgs),
+        Args: new PositionalArgs(NoArgs),
         ValidArgsFunction: NoFileCompletions,
-        RunE: (ж<Command> cmd, slice<@string> argsΔ4) => {
+        RunE: [GoFunc("(*Command).InitDefaultCompletionCmd.func4")] (ж<Command> cmd, slice<@string> argsΔ4) => {
             if (ᏑnoDesc.Value) {
                 return cmd.Root().GenPowerShellCompletion(outʗ4);
             }
@@ -728,8 +700,6 @@ to your powershell profile.
 
     completionCmd.AddCommand(bash, zsh, fish, powershell);
 }
-
-} partial class cobra_package {
 
 internal static ж<pflag.Flag> findFlag(ж<Command> Ꮡcmd, @string name) {
     ref var cmd = ref Ꮡcmd.DerefOrNull();
@@ -750,30 +720,25 @@ internal static ж<pflag.Flag> findFlag(ж<Command> Ꮡcmd, @string name) {
     return Ꮡcmd.Flag(name);
 }
 
-public static void CompDebug(@string msg, bool printToStdErr) {
-    GoFrame ᒐ = default;
-    try {
-        msg = fmt.Sprintf("[Debug] %s"u8, msg);
+public static void CompDebug(@string msg, bool printToStdErr) { GoFrame ᒐ = default; try {
+    msg = fmt.Sprintf("[Debug] %s"u8, msg);
 
-        {
-            @string path = os.Getenv("BASH_COMP_DEBUG_FILE"); if (path != ""u8) {
-                var (f, err) = os.OpenFile(path,
-                    (nint)((nint)(nint)(os.O_APPEND | os.O_CREATE) | os.O_WRONLY), 420);
-                if (err == nil) {
-                    var fʗ1 = f;
-                    defer(() => fʗ1.Close(), ref ᒐ);
-                    WriteStringAndCheck(new os_FileжStringWriter(f), msg);
-                }
+    {
+        @string path = os.Getenv("BASH_COMP_DEBUG_FILE"); if (path != ""u8) {
+            var (f, err) = os.OpenFile(path,
+                (nint)((nint)(nint)(os.O_APPEND | os.O_CREATE) | os.O_WRONLY), 420);
+            if (err == nil) {
+                var fʗ1 = f;
+                defer(() => fʗ1.Close(), ref ᒐ);
+                WriteStringAndCheck(new os_FileжStringWriter(f), msg);
             }
         }
-
-        if (printToStdErr) {
-            fmt.Fprint(new os.FileжWriter(os.Stderr), msg);
-        }
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-}
+
+    if (printToStdErr) {
+        fmt.Fprint(new os.FileжWriter(os.Stderr), msg);
+    }
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } }
 
 public static void CompDebugln(@string msg, bool printToStdErr) {
     CompDebug(fmt.Sprintf("%s\n"u8, msg), printToStdErr);

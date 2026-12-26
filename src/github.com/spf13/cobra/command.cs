@@ -13,7 +13,7 @@
 // limitations under the License.
 
 // Converted from Go source: "command.go" in module github.com/spf13/cobra@v1.10.2.
-// Modified from the original by conversion to C# with go2cs 1.26.11.1.
+// Modified from the original by conversion to C# with go2cs 1.26.12.1.
 
 namespace go.github.com.spf13;
 
@@ -30,10 +30,9 @@ using flag = go.github.com.spf13.pflag_package;
 using go.github.com.spf13;
 using path;
 using pflag = go.github.com.spf13.pflag_package;
-using ꓸꓸꓸany = Span<any>;
-using ꓸꓸꓸжCommand = Span<ж<cobra_package.Command>>;
-using ꓸꓸꓸжGroup = Span<ж<cobra_package.Group>>;
-using static cobra_package;
+using ꓸꓸꓸany = variadic<any>;
+using ꓸꓸꓸжCommand = variadic<ж<cobra_package.Command>>;
+using ꓸꓸꓸжGroup = variadic<ж<cobra_package.Group>>;
 
 partial class cobra_package {
 
@@ -64,7 +63,7 @@ partial struct Command {
     public @string Example;
     public slice<Completion> ValidArgs;
     public CompletionFunc ValidArgsFunction;
-    public Func<ж<Command>, slice<@string>, error> Args;
+    public PositionalArgs Args;
     public slice<@string> ArgAliases;
     public @string BashCompletionFunction;
     public @string Deprecated;
@@ -123,42 +122,40 @@ partial struct Command {
     public nint SuggestionsMinimumDistance;
 }
 
-} partial class cobraᴛCommand {
-
-public static context.Context Context(this ref Command c) {
+internal static context.Context Context⁔(/*this*/ ref Command c) {
     return c.ctx;
 }
 
-public static void SetContext(this ref Command c, context.Context ctx) {
+internal static void SetContext⁔(/*this*/ ref Command c, context.Context ctx) {
     c.ctx = ctx;
 }
 
-public static void SetArgs(this ref Command c, slice<@string> a) {
+internal static void SetArgs⁔(/*this*/ ref Command c, slice<@string> a) {
     c.args = a;
 }
 
-public static void SetOutput(this ref Command c, io.Writer output) {
+internal static void SetOutput⁔(/*this*/ ref Command c, io.Writer output) {
     c.outWriter = output;
     c.errWriter = output;
 }
 
-public static void SetOut(this ref Command c, io.Writer newOut) {
+internal static void SetOut⁔(/*this*/ ref Command c, io.Writer newOut) {
     c.outWriter = newOut;
 }
 
-public static void SetErr(this ref Command c, io.Writer newErr) {
+internal static void SetErr⁔(/*this*/ ref Command c, io.Writer newErr) {
     c.errWriter = newErr;
 }
 
-public static void SetIn(this ref Command c, io.Reader newIn) {
+internal static void SetIn⁔(/*this*/ ref Command c, io.Reader newIn) {
     c.inReader = newIn;
 }
 
-public static void SetUsageFunc(this ref Command c, Func<ж<Command>, error> f) {
+internal static void SetUsageFunc⁔(/*this*/ ref Command c, Func<ж<Command>, error> f) {
     c.usageFunc = f;
 }
 
-public static void SetUsageTemplate(this ref Command c, @string s) {
+internal static void SetUsageTemplate⁔(/*this*/ ref Command c, @string s) {
     if (s == ""u8) {
         c.usageTemplate = default;
         return;
@@ -166,30 +163,30 @@ public static void SetUsageTemplate(this ref Command c, @string s) {
     c.usageTemplate = tmpl(s);
 }
 
-public static void SetFlagErrorFunc(this ref Command c, Func<ж<Command>, error, error> f) {
+internal static void SetFlagErrorFunc⁔(/*this*/ ref Command c, Func<ж<Command>, error, error> f) {
     c.flagErrorFunc = f;
 }
 
-public static void SetHelpFunc(this ref Command c, Action<ж<Command>, slice<@string>> f) {
+internal static void SetHelpFunc⁔(/*this*/ ref Command c, Action<ж<Command>, slice<@string>> f) {
     c.helpFunc = f;
 }
 
-public static void SetHelpCommand(this ref Command c, ж<Command> cmd) {
+internal static void SetHelpCommand⁔(/*this*/ ref Command c, ж<Command> cmd) {
     c.helpCommand = cmd;
 }
 
-public static void SetHelpCommandGroupID(this ref Command c, @string groupID) {
+internal static void SetHelpCommandGroupID⁔(/*this*/ ref Command c, @string groupID) {
     if (c.helpCommand != nil) {
         c.helpCommand.GroupID = groupID;
     }
     c.helpCommandGroupID = groupID;
 }
 
-public static void SetCompletionCommandGroupID(this ж<Command> Ꮡc, @string groupID) {
+internal static void SetCompletionCommandGroupID⁔(/*this*/ ж<Command> Ꮡc, @string groupID) {
     Ꮡc.Root().completionCommandGroupID = groupID;
 }
 
-public static void SetHelpTemplate(this ref Command c, @string s) {
+internal static void SetHelpTemplate⁔(/*this*/ ref Command c, @string s) {
     if (s == ""u8) {
         c.helpTemplate = default;
         return;
@@ -197,7 +194,7 @@ public static void SetHelpTemplate(this ref Command c, @string s) {
     c.helpTemplate = tmpl(s);
 }
 
-public static void SetVersionTemplate(this ref Command c, @string s) {
+internal static void SetVersionTemplate⁔(/*this*/ ref Command c, @string s) {
     if (s == ""u8) {
         c.versionTemplate = default;
         return;
@@ -205,11 +202,11 @@ public static void SetVersionTemplate(this ref Command c, @string s) {
     c.versionTemplate = tmpl(s);
 }
 
-public static void SetErrPrefix(this ref Command c, @string s) {
+internal static void SetErrPrefix⁔(/*this*/ ref Command c, @string s) {
     c.errPrefix = s;
 }
 
-public static void SetGlobalNormalizationFunc(this ref Command c, Func<ж<flag.FlagSet>, @string, flag.NormalizedName> n) {
+internal static void SetGlobalNormalizationFunc⁔(/*this*/ ref Command c, Func<ж<flag.FlagSet>, @string, flag.NormalizedName> n) {
     c.Flags().SetNormalizeFunc(n);
     c.PersistentFlags().SetNormalizeFunc(n);
     c.globNormFunc = n;
@@ -219,23 +216,23 @@ public static void SetGlobalNormalizationFunc(this ref Command c, Func<ж<flag.F
     }
 }
 
-public static io.Writer OutOrStdout(this ref Command c) {
+internal static io.Writer OutOrStdout⁔(/*this*/ ref Command c) {
     return c.getOut(new os.FileжWriter(os.Stdout));
 }
 
-public static io.Writer OutOrStderr(this ref Command c) {
+internal static io.Writer OutOrStderr⁔(/*this*/ ref Command c) {
     return c.getOut(new os.FileжWriter(os.Stderr));
 }
 
-public static io.Writer ErrOrStderr(this ref Command c) {
+internal static io.Writer ErrOrStderr⁔(/*this*/ ref Command c) {
     return c.getErr(new os.FileжWriter(os.Stderr));
 }
 
-public static io.Reader InOrStdin(this ref Command c) {
+internal static io.Reader InOrStdin⁔(/*this*/ ref Command c) {
     return c.getIn(new os_FileжReader(os.Stdin));
 }
 
-internal static io.Writer getOut(this ref Command c, io.Writer def) {
+internal static io.Writer getOut⁔(/*this*/ ref Command c, io.Writer def) {
     if (c.outWriter != nil) {
         return c.outWriter;
     }
@@ -245,7 +242,7 @@ internal static io.Writer getOut(this ref Command c, io.Writer def) {
     return def;
 }
 
-internal static io.Writer getErr(this ref Command c, io.Writer def) {
+internal static io.Writer getErr⁔(/*this*/ ref Command c, io.Writer def) {
     if (c.errWriter != nil) {
         return c.errWriter;
     }
@@ -255,7 +252,7 @@ internal static io.Writer getErr(this ref Command c, io.Writer def) {
     return def;
 }
 
-internal static io.Reader getIn(this ref Command c, io.Reader def) {
+internal static io.Reader getIn⁔(/*this*/ ref Command c, io.Reader def) {
     if (c.inReader != nil) {
         return c.inReader;
     }
@@ -265,7 +262,7 @@ internal static io.Reader getIn(this ref Command c, io.Reader def) {
     return def;
 }
 
-public static Func<ж<Command>, error> /*f*/ UsageFunc(this ж<Command> Ꮡc) {
+internal static Func<ж<Command>, error> /*f*/ UsageFunc⁔(/*this*/ ж<Command> Ꮡc) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     if (c.usageFunc != nil) {
@@ -274,7 +271,7 @@ public static Func<ж<Command>, error> /*f*/ UsageFunc(this ж<Command> Ꮡc) {
     if (c.HasParent()) {
         return c.Parent().UsageFunc();
     }
-    return (ж<Command> cΔ1) => {
+    return [GoFunc("(*Command).UsageFunc.func1")] (ж<Command> cΔ1) => {
         cΔ1.mergePersistentFlags();
         var fn = cΔ1.getUsageTemplateFunc();
         var err = fn(cΔ1.OutOrStderr(), cΔ1.OrTypedNil());
@@ -285,7 +282,7 @@ public static Func<ж<Command>, error> /*f*/ UsageFunc(this ж<Command> Ꮡc) {
     };
 }
 
-internal static Func<io.Writer, any, error> getUsageTemplateFunc(this ref Command c) {
+internal static Func<io.Writer, any, error> getUsageTemplateFunc⁔(/*this*/ ref Command c) {
     if (c.usageTemplate != nil) {
         return c.usageTemplate.fn;
     }
@@ -296,11 +293,11 @@ internal static Func<io.Writer, any, error> getUsageTemplateFunc(this ref Comman
     return defaultUsageFunc;
 }
 
-public static error Usage(this ж<Command> Ꮡc) {
+internal static partial error Usage⁔(/*this*/ ж<Command> Ꮡc) {
     return Ꮡc.UsageFunc()(Ꮡc);
 }
 
-public static Action<ж<Command>, slice<@string>> HelpFunc(this ж<Command> Ꮡc) {
+internal static Action<ж<Command>, slice<@string>> HelpFunc⁔(/*this*/ ж<Command> Ꮡc) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     if (c.helpFunc != nil) {
@@ -309,7 +306,7 @@ public static Action<ж<Command>, slice<@string>> HelpFunc(this ж<Command> Ꮡc
     if (c.HasParent()) {
         return c.Parent().HelpFunc();
     }
-    return (ж<Command> cΔ1, slice<@string> a) => {
+    return [GoFunc("(*Command).HelpFunc.func1")] (ж<Command> cΔ1, slice<@string> a) => {
         cΔ1.mergePersistentFlags();
         var fn = cΔ1.getHelpTemplateFunc();
         var err = fn(cΔ1.OutOrStdout(), cΔ1.OrTypedNil());
@@ -319,7 +316,7 @@ public static Action<ж<Command>, slice<@string>> HelpFunc(this ж<Command> Ꮡc
     };
 }
 
-internal static Func<io.Writer, any, error> getHelpTemplateFunc(this ref Command c) {
+internal static Func<io.Writer, any, error> getHelpTemplateFunc⁔(/*this*/ ref Command c) {
     if (c.helpTemplate != nil) {
         return c.helpTemplate.fn;
     }
@@ -331,12 +328,12 @@ internal static Func<io.Writer, any, error> getHelpTemplateFunc(this ref Command
     return defaultHelpFunc;
 }
 
-public static error Help(this ж<Command> Ꮡc) {
+internal static partial error Help⁔(/*this*/ ж<Command> Ꮡc) {
     Ꮡc.HelpFunc()(Ꮡc, []);
     return default;
 }
 
-public static @string UsageString(this ж<Command> Ꮡc) {
+internal static @string UsageString⁔(/*this*/ ж<Command> Ꮡc) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     var tmpOutput = c.outWriter;
@@ -354,7 +351,7 @@ public static @string UsageString(this ж<Command> Ꮡc) {
     return bb.String();
 }
 
-public static Func<ж<Command>, error, error> /*f*/ FlagErrorFunc(this ref Command c) {
+internal static Func<ж<Command>, error, error> /*f*/ FlagErrorFunc⁔(/*this*/ ref Command c) {
     if (c.flagErrorFunc != nil) {
         return c.flagErrorFunc;
     }
@@ -362,49 +359,37 @@ public static Func<ж<Command>, error, error> /*f*/ FlagErrorFunc(this ref Comma
     if (c.HasParent()) {
         return c.parent.FlagErrorFunc();
     }
-    return (ж<Command> cΔ1, error err) => err;
+    return [GoFunc("(*Command).FlagErrorFunc.func1")] (ж<Command> cΔ1, error err) => err;
 }
-
-} partial class cobra_package {
 
 internal static UntypedInt minUsagePadding => 25;
 
-} partial class cobraᴛCommand {
-
-public static nint UsagePadding(this ref Command c) {
+internal static nint UsagePadding⁔(/*this*/ ref Command c) {
     if (c.parent == nil || minUsagePadding > c.parent.commandsMaxUseLen) {
         return minUsagePadding;
     }
     return c.parent.commandsMaxUseLen;
 }
 
-} partial class cobra_package {
-
 internal static UntypedInt minCommandPathPadding => 11;
 
-} partial class cobraᴛCommand {
-
-public static nint CommandPathPadding(this ref Command c) {
+internal static nint CommandPathPadding⁔(/*this*/ ref Command c) {
     if (c.parent == nil || minCommandPathPadding > c.parent.commandsMaxCommandPathLen) {
         return minCommandPathPadding;
     }
     return c.parent.commandsMaxCommandPathLen;
 }
 
-} partial class cobra_package {
-
 internal static UntypedInt minNamePadding => 11;
 
-} partial class cobraᴛCommand {
-
-public static nint NamePadding(this ref Command c) {
+internal static nint NamePadding⁔(/*this*/ ref Command c) {
     if (c.parent == nil || minNamePadding > c.parent.commandsMaxNameLen) {
         return minNamePadding;
     }
     return c.parent.commandsMaxNameLen;
 }
 
-public static @string UsageTemplate(this ref Command c) {
+internal static @string UsageTemplate⁔(/*this*/ ref Command c) {
     if (c.usageTemplate != nil) {
         return c.usageTemplate.tmpl;
     }
@@ -415,7 +400,7 @@ public static @string UsageTemplate(this ref Command c) {
     return defaultUsageTemplate;
 }
 
-public static @string HelpTemplate(this ref Command c) {
+internal static @string HelpTemplate⁔(/*this*/ ref Command c) {
     if (c.helpTemplate != nil) {
         return c.helpTemplate.tmpl;
     }
@@ -426,7 +411,7 @@ public static @string HelpTemplate(this ref Command c) {
     return defaultHelpTemplate;
 }
 
-public static @string VersionTemplate(this ref Command c) {
+internal static @string VersionTemplate⁔(/*this*/ ref Command c) {
     if (c.versionTemplate != nil) {
         return c.versionTemplate.tmpl;
     }
@@ -437,7 +422,7 @@ public static @string VersionTemplate(this ref Command c) {
     return defaultVersionTemplate;
 }
 
-internal static Func<io.Writer, any, error> getVersionTemplateFunc(this ref Command c) {
+internal static Func<io.Writer, any, error> getVersionTemplateFunc⁔(/*this*/ ref Command c) {
     if (c.versionTemplate != nil) {
         return c.versionTemplate.fn;
     }
@@ -448,7 +433,7 @@ internal static Func<io.Writer, any, error> getVersionTemplateFunc(this ref Comm
     return defaultVersionFunc;
 }
 
-public static @string ErrPrefix(this ref Command c) {
+internal static @string ErrPrefix⁔(/*this*/ ref Command c) {
     if (c.errPrefix != ""u8) {
         return c.errPrefix;
     }
@@ -458,8 +443,6 @@ public static @string ErrPrefix(this ref Command c) {
     }
     return "Error:";
 }
-
-} partial class cobra_package {
 
 internal static bool hasNoOptDefVal(@string name, ж<flag.FlagSet> fs) {
     var flagΔ1 = fs.Lookup(name);
@@ -514,7 +497,7 @@ Loop:
                 continue;
             }
         }
-        else if (s != ""u8 && !strings.HasPrefix(s, "-")) { matchᴛ1 = true;
+        else if (!matchᴛ1 && (s != ""u8 && !strings.HasPrefix(s, "-"))) { matchᴛ1 = true;
             commands = append(commandsᴷ, commands, s);
         }
 
@@ -522,13 +505,11 @@ continue_Loop:;
     }
 break_Loop:;
 
-    commands = move2heap(commandsᴷ, commands);
+    commands = builtin.move2heap(commandsᴷ, commands);
     return commands;
 }
 
-} partial class cobraᴛCommand {
-
-internal static slice<@string> argsMinusFirstX(this ж<Command> Ꮡc, slice<@string> args, @string x) {
+internal static slice<@string> argsMinusFirstX⁔(/*this*/ ж<Command> Ꮡc, slice<@string> args, @string x) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     if (len(args) == 0) {
@@ -551,7 +532,7 @@ Loop:
             pos++;
             continue;
         }
-        else if (!strings.HasPrefix(s, "-")) { matchᴛ1 = true;
+        else if (!matchᴛ1 && (!strings.HasPrefix(s, "-"))) { matchᴛ1 = true;
             if (s == x) {
                 var ret = new slice<@string>(0, len(args) - 1);
                 ret = appendꓸꓸꓸ(ret, args.slice(0, pos));
@@ -566,18 +547,14 @@ break_Loop:;
     return args;
 }
 
-} partial class cobra_package {
-
 internal static bool isFlagArg(@string arg) {
     return ((len(arg) >= 3 && arg[0..2] == "--") || (len(arg) >= 2 && arg[0] == '-' && arg[1] != '-'));
 }
 
-} partial class cobraᴛCommand {
-
-public static (ж<Command>, slice<@string>, error) Find(this ж<Command> Ꮡc, slice<@string> args) {
+internal static (ж<Command>, slice<@string>, error) Find⁔(/*this*/ ж<Command> Ꮡc, slice<@string> args) {
     ref var innerfind = ref heap<Func<ж<Command>, slice<@string>, (ж<Command>, slice<@string>)>>(out var Ꮡinnerfind);
 
-    innerfind = (ж<Command> cΔ1, slice<@string> innerArgs) => {
+    innerfind = [GoFunc("(*Command).Find.func1")] (ж<Command> cΔ1, slice<@string> innerArgs) => {
         var argsWOflags = stripFlags(innerArgs, cΔ1);
         if (len(argsWOflags) == 0) {
             return (cΔ1, innerArgs);
@@ -598,7 +575,7 @@ public static (ж<Command>, slice<@string>, error) Find(this ж<Command> Ꮡc, s
     return (commandFound, a, default);
 }
 
-internal static @string findSuggestions(this ref Command c, @string arg) {
+internal static @string findSuggestions⁔(/*this*/ ref Command c, @string arg) {
     if (c.DisableSuggestions) {
         return "";
     }
@@ -615,7 +592,7 @@ internal static @string findSuggestions(this ref Command c, @string arg) {
     return sb.String();
 }
 
-internal static ж<Command> findNext(this ref Command c, @string next) {
+internal static ж<Command> findNext⁔(/*this*/ ref Command c, @string next) {
     var matchesᴷ = new stackAppend<ж<Command>>();
 
     var matches = new slice<ж<Command>>(0);
@@ -636,7 +613,7 @@ internal static ж<Command> findNext(this ref Command c, @string next) {
     return default;
 }
 
-public static (ж<Command>, slice<@string>, error) Traverse(this ж<Command> Ꮡc, slice<@string> args) {
+internal static (ж<Command>, slice<@string>, error) Traverse⁔(/*this*/ ж<Command> Ꮡc, slice<@string> args) {
     ref var c = ref Ꮡc.DerefOrNull();
     var flagsᴷ = new stackAppend<@string>();
 
@@ -682,7 +659,7 @@ public static (ж<Command>, slice<@string>, error) Traverse(this ж<Command> Ꮡ
     return (Ꮡc, args, default);
 }
 
-public static slice<@string> SuggestionsFor(this ref Command c, @string typedName) {
+internal static slice<@string> SuggestionsFor⁔(/*this*/ ref Command c, @string typedName) {
     var suggestions = slice<@string>([]);
     foreach (var (_, cmd) in range(c.commands)) {
         if (cmd.IsAvailableCommand()) {
@@ -702,14 +679,14 @@ public static slice<@string> SuggestionsFor(this ref Command c, @string typedNam
     return suggestions;
 }
 
-public static void VisitParents(this ref Command c, Action<ж<Command>> fn) {
+internal static partial void VisitParents⁔(/*this*/ ref Command c, Action<ж<Command>> fn) {
     if (c.HasParent()) {
         fn(c.Parent());
         c.Parent().VisitParents(fn);
     }
 }
 
-public static ж<Command> Root(this ж<Command> Ꮡc) {
+internal static ж<Command> Root⁔(/*this*/ ж<Command> Ꮡc) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     if (c.HasParent()) {
@@ -718,7 +695,7 @@ public static ж<Command> Root(this ж<Command> Ꮡc) {
     return Ꮡc;
 }
 
-public static nint ArgsLenAtDash(this ref Command c) {
+internal static nint ArgsLenAtDash⁔(/*this*/ ref Command c) {
     return c.Flags().ArgsLenAtDash();
 }
 
@@ -726,179 +703,172 @@ public static nint ArgsLenAtDash(this ref Command c) {
 internal static readonly object helpFlagDeclaredAsNonˢ = (@string)"\"help\" flag declared as non-bool. Please correct your code"u8;
 internal static readonly object versionFlagDeclaredAsNonˢ = (@string)"\"version\" flag declared as non-bool. Please correct your code"u8;
 
-internal static error /*err*/ execute(this ж<Command> Ꮡc, slice<@string> a) {
-    error err = default;
-    GoFrame ᒐ = default;
-    try {
-        ref var c = ref Ꮡc.DerefOrNull();
-        var parentsᴷ = new stackAppend<ж<Command>>();
+internal static error /*err*/ execute⁔(/*this*/ ж<Command> Ꮡc, slice<@string> a) { error err = default; GoFrame ᒐ = default; try {
+    ref var c = ref Ꮡc.DerefOrNull();
+    var parentsᴷ = new stackAppend<ж<Command>>();
 
-        if (Ꮡc == nil) {
-            err = fmt.Errorf("called Execute() on a nil Command"u8); goto ᒐdone;
-        }
-
-        if (len(c.Deprecated) > 0) {
-            c.Printf("Command %q is deprecated, %s\n", c.Name(), c.Deprecated);
-        }
-
-        Ꮡc.InitDefaultHelpFlag();
-        Ꮡc.InitDefaultVersionFlag();
-
-        err = Ꮡc.ParseFlags(a);
-        if (err != nil) {
-            err = c.FlagErrorFunc()(Ꮡc, err); goto ᒐdone;
-        }
-
-        (var helpVal, err) = c.Flags().GetBool(helpFlagName);
-        if (err != nil) {
-            c.Println(helpFlagDeclaredAsNonˢ);
-            goto ᒐdone;
-        }
-
-        if (helpVal) {
-            err = flag.ErrHelp; goto ᒐdone;
-        }
-
-        if (c.Version != ""u8) {
-            var (versionVal, errΔ1) = c.Flags().GetBool("version");
-            if (errΔ1 != nil) {
-                c.Println(versionFlagDeclaredAsNonˢ);
-                err = errΔ1; goto ᒐdone;
-            }
-            if (versionVal) {
-                var fn = c.getVersionTemplateFunc();
-                var errΔ2 = fn(c.OutOrStdout(), Ꮡc.OrTypedNil());
-                if (errΔ2 != nil) {
-                    c.Println(errΔ2);
-                }
-                err = errΔ2; goto ᒐdone;
-            }
-        }
-
-        if (!c.Runnable()) {
-            err = flag.ErrHelp; goto ᒐdone;
-        }
-
-        c.preRun();
-
-        defer(Ꮡc.postRun, ref ᒐ);
-
-        var argWoFlags = c.Flags().Args();
-        if (c.DisableFlagParsing) {
-            argWoFlags = a;
-        }
-
-        var errΔ3 = Ꮡc.ValidateArgs(argWoFlags); if (errΔ3 != nil) {
-            err = errΔ3; goto ᒐdone;
-        }
-
-        var parents = new slice<ж<Command>>(0, 5);
-        for (var p = Ꮡc; p != nil; p = p.Parent()) {
-            if (EnableTraverseRunHooks) {
-                parents = appendꓸꓸꓸ(slice<ж<Command>>([p]), parents);
-            } else {
-                parents = append(parentsᴷ, parents, p);
-            }
-        }
-        foreach (var (_, p) in range(parents)) {
-            if (p.PersistentPreRunE != nil) {
-                var errΔ4 = p.PersistentPreRunE(Ꮡc, argWoFlags); if (errΔ4 != nil) {
-                    err = errΔ4; goto ᒐdone;
-                }
-                if (!EnableTraverseRunHooks) {
-                    break;
-                }
-            } else if (p.PersistentPreRun != nil) {
-                p.PersistentPreRun(Ꮡc, argWoFlags);
-                if (!EnableTraverseRunHooks) {
-                    break;
-                }
-            }
-        }
-        if (c.PreRunE != nil) {
-            var errΔ5 = c.PreRunE(Ꮡc, argWoFlags); if (errΔ5 != nil) {
-                err = errΔ5; goto ᒐdone;
-            }
-        } else if (c.PreRun != nil) {
-            c.PreRun(Ꮡc, argWoFlags);
-        }
-
-        var errΔ6 = c.ValidateRequiredFlags(); if (errΔ6 != nil) {
-            err = errΔ6; goto ᒐdone;
-        }
-        var errΔ7 = c.ValidateFlagGroups(); if (errΔ7 != nil) {
-            err = errΔ7; goto ᒐdone;
-        }
-
-        if (c.RunE != nil) {
-            var errΔ8 = c.RunE(Ꮡc, argWoFlags); if (errΔ8 != nil) {
-                err = errΔ8; goto ᒐdone;
-            }
-        } else {
-            c.Run(Ꮡc, argWoFlags);
-        }
-        if (c.PostRunE != nil) {
-            var errΔ9 = c.PostRunE(Ꮡc, argWoFlags); if (errΔ9 != nil) {
-                err = errΔ9; goto ᒐdone;
-            }
-        } else if (c.PostRun != nil) {
-            c.PostRun(Ꮡc, argWoFlags);
-        }
-        for (var p = Ꮡc; p != nil; p = p.Parent()) {
-            if (p.PersistentPostRunE != nil) {
-                var errΔ10 = p.PersistentPostRunE(Ꮡc, argWoFlags); if (errΔ10 != nil) {
-                    err = errΔ10; goto ᒐdone;
-                }
-                if (!EnableTraverseRunHooks) {
-                    break;
-                }
-            } else if (p.PersistentPostRun != nil) {
-                p.PersistentPostRun(Ꮡc, argWoFlags);
-                if (!EnableTraverseRunHooks) {
-                    break;
-                }
-            }
-        }
-
-        err = default;
+    if (Ꮡc == nil) {
+        err = fmt.Errorf("called Execute() on a nil Command"u8); goto ᒐdone;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    ᒐdone: return err;
-}
 
-internal static void preRun(this ref Command c) {
+    if (len(c.Deprecated) > 0) {
+        c.Printf("Command %q is deprecated, %s\n", c.Name(), c.Deprecated);
+    }
+
+    Ꮡc.InitDefaultHelpFlag();
+    Ꮡc.InitDefaultVersionFlag();
+
+    err = Ꮡc.ParseFlags(a);
+    if (err != nil) {
+        err = c.FlagErrorFunc()(Ꮡc, err); goto ᒐdone;
+    }
+
+    (var helpVal, err) = c.Flags().GetBool(helpFlagName);
+    if (err != nil) {
+        c.Println(helpFlagDeclaredAsNonˢ);
+        goto ᒐdone;
+    }
+
+    if (helpVal) {
+        err = flag.ErrHelp; goto ᒐdone;
+    }
+
+    if (c.Version != ""u8) {
+        var (versionVal, errΔ1) = c.Flags().GetBool("version");
+        if (errΔ1 != nil) {
+            c.Println(versionFlagDeclaredAsNonˢ);
+            err = errΔ1; goto ᒐdone;
+        }
+        if (versionVal) {
+            var fn = c.getVersionTemplateFunc();
+            var errΔ2 = fn(c.OutOrStdout(), Ꮡc.OrTypedNil());
+            if (errΔ2 != nil) {
+                c.Println(errΔ2);
+            }
+            err = errΔ2; goto ᒐdone;
+        }
+    }
+
+    if (!c.Runnable()) {
+        err = flag.ErrHelp; goto ᒐdone;
+    }
+
+    c.preRun();
+
+    defer(Ꮡc.postRun, ref ᒐ);
+
+    var argWoFlags = c.Flags().Args();
+    if (c.DisableFlagParsing) {
+        argWoFlags = a;
+    }
+
+    var errΔ3 = Ꮡc.ValidateArgs(argWoFlags); if (errΔ3 != nil) {
+        err = errΔ3; goto ᒐdone;
+    }
+
+    var parents = new slice<ж<Command>>(0, 5);
+    for (var p = Ꮡc; p != nil; p = p.Parent()) {
+        if (EnableTraverseRunHooks) {
+            parents = appendꓸꓸꓸ(slice<ж<Command>>([p]), parents);
+        } else {
+            parents = append(parentsᴷ, parents, p);
+        }
+    }
+    foreach (var (_, p) in range(parents)) {
+        if (p.PersistentPreRunE != nil) {
+            var errΔ4 = p.PersistentPreRunE(Ꮡc, argWoFlags); if (errΔ4 != nil) {
+                err = errΔ4; goto ᒐdone;
+            }
+            if (!EnableTraverseRunHooks) {
+                break;
+            }
+        } else if (p.PersistentPreRun != nil) {
+            p.PersistentPreRun(Ꮡc, argWoFlags);
+            if (!EnableTraverseRunHooks) {
+                break;
+            }
+        }
+    }
+    if (c.PreRunE != nil) {
+        var errΔ5 = c.PreRunE(Ꮡc, argWoFlags); if (errΔ5 != nil) {
+            err = errΔ5; goto ᒐdone;
+        }
+    } else if (c.PreRun != nil) {
+        c.PreRun(Ꮡc, argWoFlags);
+    }
+
+    var errΔ6 = c.ValidateRequiredFlags(); if (errΔ6 != nil) {
+        err = errΔ6; goto ᒐdone;
+    }
+    var errΔ7 = c.ValidateFlagGroups(); if (errΔ7 != nil) {
+        err = errΔ7; goto ᒐdone;
+    }
+
+    if (c.RunE != nil) {
+        var errΔ8 = c.RunE(Ꮡc, argWoFlags); if (errΔ8 != nil) {
+            err = errΔ8; goto ᒐdone;
+        }
+    } else {
+        c.Run(Ꮡc, argWoFlags);
+    }
+    if (c.PostRunE != nil) {
+        var errΔ9 = c.PostRunE(Ꮡc, argWoFlags); if (errΔ9 != nil) {
+            err = errΔ9; goto ᒐdone;
+        }
+    } else if (c.PostRun != nil) {
+        c.PostRun(Ꮡc, argWoFlags);
+    }
+    for (var p = Ꮡc; p != nil; p = p.Parent()) {
+        if (p.PersistentPostRunE != nil) {
+            var errΔ10 = p.PersistentPostRunE(Ꮡc, argWoFlags); if (errΔ10 != nil) {
+                err = errΔ10; goto ᒐdone;
+            }
+            if (!EnableTraverseRunHooks) {
+                break;
+            }
+        } else if (p.PersistentPostRun != nil) {
+            p.PersistentPostRun(Ꮡc, argWoFlags);
+            if (!EnableTraverseRunHooks) {
+                break;
+            }
+        }
+    }
+
+    err = default;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return err; }
+
+internal static void preRun⁔(/*this*/ ref Command c) {
     foreach (var (_, x) in range(initializers)) {
         x();
     }
 }
 
-internal static void postRun(this ref Command c) {
+internal static void postRun⁔(/*this*/ ref Command c) {
     foreach (var (_, x) in range(finalizers)) {
         x();
     }
 }
 
-public static error ExecuteContext(this ж<Command> Ꮡc, context.Context ctx) {
+internal static error ExecuteContext⁔(/*this*/ ж<Command> Ꮡc, context.Context ctx) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     c.ctx = ctx;
     return Ꮡc.Execute();
 }
 
-public static error Execute(this ж<Command> Ꮡc) {
+internal static error Execute⁔(/*this*/ ж<Command> Ꮡc) {
     var (_, err) = Ꮡc.ExecuteC();
     return err;
 }
 
-public static (ж<Command>, error) ExecuteContextC(this ж<Command> Ꮡc, context.Context ctx) {
+internal static (ж<Command>, error) ExecuteContextC⁔(/*this*/ ж<Command> Ꮡc, context.Context ctx) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     c.ctx = ctx;
     return Ꮡc.ExecuteC();
 }
 
-public static (ж<Command> cmd, error err) ExecuteC(this ж<Command> Ꮡc) {
+internal static partial (ж<Command> cmd, error err) ExecuteC⁔(/*this*/ ж<Command> Ꮡc) {
     ж<Command> cmd = default;
     error err = default;
     ref var c = ref Ꮡc.DerefOrNull();
@@ -973,7 +943,7 @@ public static (ж<Command> cmd, error err) ExecuteC(this ж<Command> Ꮡc) {
     return (cmd, err);
 }
 
-public static error ValidateArgs(this ж<Command> Ꮡc, slice<@string> args) {
+internal static partial error ValidateArgs⁔(/*this*/ ж<Command> Ꮡc, slice<@string> args) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     if (c.Args == nil) {
@@ -982,14 +952,14 @@ public static error ValidateArgs(this ж<Command> Ꮡc, slice<@string> args) {
     return c.Args(Ꮡc, args);
 }
 
-public static error ValidateRequiredFlags(this ref Command c) {
+internal static error ValidateRequiredFlags⁔(/*this*/ ref Command c) {
     if (c.DisableFlagParsing) {
         return default;
     }
 
     var flags = c.Flags();
     ref var missingFlagNames = ref heap<slice<@string>>(slice<@string>([]), out var ᏑmissingFlagNames);
-    flags.VisitAll((ж<flag.Flag> pflag) => {
+    flags.VisitAll([GoFunc("(*Command).ValidateRequiredFlags.func1")] (ж<flag.Flag> pflag) => {
         var (requiredAnnotation, found) = pflag.Annotations[BashCompOneRequiredFlag, ꟷ];
         if (!found) {
             return;
@@ -1005,17 +975,18 @@ public static error ValidateRequiredFlags(this ref Command c) {
     return default;
 }
 
-internal static void checkCommandGroups(this ref Command c) {
+internal static void checkCommandGroups⁔(/*this*/ ref Command c) {
     foreach (var (_, sub) in range(c.commands)) {
         if (sub.GroupID != ""u8 && !c.ContainsGroup(sub.GroupID)) {
-            throw panic(fmt.Sprintf("group id '%s' is not defined for subcommand '%s'"u8, sub.GroupID, sub.CommandPath()));
+            var evalᴛ1 = sub.CommandPath();
+            throw panic(fmt.Sprintf("group id '%s' is not defined for subcommand '%s'"u8, sub.GroupID, evalᴛ1));
         }
 
         sub.checkCommandGroups();
     }
 }
 
-public static void InitDefaultHelpFlag(this ж<Command> Ꮡc) {
+internal static void InitDefaultHelpFlag⁔(/*this*/ ж<Command> Ꮡc) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     Ꮡc.mergePersistentFlags();
@@ -1032,7 +1003,7 @@ public static void InitDefaultHelpFlag(this ж<Command> Ꮡc) {
     }
 }
 
-public static void InitDefaultVersionFlag(this ж<Command> Ꮡc) {
+internal static void InitDefaultVersionFlag⁔(/*this*/ ж<Command> Ꮡc) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     if (c.Version == ""u8) {
@@ -1056,7 +1027,7 @@ public static void InitDefaultVersionFlag(this ж<Command> Ꮡc) {
     }
 }
 
-public static void InitDefaultHelpCmd(this ж<Command> Ꮡc) {
+internal static void InitDefaultHelpCmd⁔(/*this*/ ж<Command> Ꮡc) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     if (!c.HasSubCommands()) {
@@ -1071,7 +1042,7 @@ public static void InitDefaultHelpCmd(this ж<Command> Ꮡc) {
 Help provides help for any command in the application.
 Simply type 
 """u8.Raw() + c.DisplayName() + @" help [path to command] for full details."u8,
-            ValidArgsFunction: (ж<Command> cΔ1, slice<@string> args, @string toComplete) => {
+            ValidArgsFunction: [GoFunc("(*Command).InitDefaultHelpCmd.func1")] (ж<Command> cΔ1, slice<@string> args, @string toComplete) => {
                 var completionsᴷ = new stackAppend<Completion>(moves: true);
                 slice<Completion> completions = default;
                 var (cmd, _, e) = cΔ1.Root().Find(args);
@@ -1088,10 +1059,10 @@ Simply type
                         }
                     }
                 }
-                completions = move2heap(completionsᴷ, completions);
+                completions = builtin.move2heap(completionsᴷ, completions);
                 return (completions, ShellCompDirectiveNoFileComp);
             },
-            Run: (ж<Command> cΔ2, slice<@string> args) => {
+            Run: [GoFunc("(*Command).InitDefaultHelpCmd.func2")] (ж<Command> cΔ2, slice<@string> args) => {
                 var (cmd, _, e) = cΔ2.Root().Find(args);
                 if (cmd == nil || e != nil) {
                     cΔ2.Printf("Unknown help topic %#q\n", args);
@@ -1113,26 +1084,20 @@ Simply type
     Ꮡc.AddCommand(c.helpCommand);
 }
 
-public static void ResetCommands(this ref Command c) {
+internal static void ResetCommands⁔(/*this*/ ref Command c) {
     c.parent = default;
     c.commands = default;
     c.helpCommand = default;
     c.parentsPflags = default;
 }
 
-} partial class cobra_package {
-
 partial struct commandSorterByName /*[]ж<Command>*/;
 
-} partial class cobraᴛcommandSorterByName {
+internal static nint Len⁔(/*this*/ commandSorterByName c) { return len(c); }
+internal static void Swap⁔(/*this*/ commandSorterByName c, nint i, nint j) { (c[i], c[j]) = (c[j], c[i]); }
+internal static bool Less⁔(/*this*/ commandSorterByName c, nint i, nint j) { return c[i].Name() < c[j].Name(); }
 
-internal static nint Len(this commandSorterByName c) { return len(c); }
-internal static void Swap(this commandSorterByName c, nint i, nint j) { (c[i], c[j]) = (c[j], c[i]); }
-internal static bool Less(this commandSorterByName c, nint i, nint j) { return c[i].Name() < c[j].Name(); }
-
-} partial class cobraᴛCommand {
-
-public static slice<ж<Command>> Commands(this ref Command c) {
+internal static slice<ж<Command>> Commands⁔(/*this*/ ref Command c) {
     if (EnableCommandSorting && !c.commandsAreSorted) {
         sort.Sort((commandSorterByName)c.commands);
         c.commandsAreSorted = true;
@@ -1140,7 +1105,7 @@ public static slice<ж<Command>> Commands(this ref Command c) {
     return c.commands;
 }
 
-public static void AddCommand(this ж<Command> Ꮡc, params ꓸꓸꓸжCommand cmdsʗp) {
+internal static void AddCommand⁔(/*this*/ ж<Command> Ꮡc, params ꓸꓸꓸжCommand cmdsʗp) {
     var cmds = cmdsʗp.sslice();
     ref var c = ref Ꮡc.DerefOrNull();
 
@@ -1169,11 +1134,11 @@ public static void AddCommand(this ж<Command> Ꮡc, params ꓸꓸꓸжCommand c
     }
 }
 
-public static slice<ж<Group>> Groups(this ref Command c) {
+internal static slice<ж<Group>> Groups⁔(/*this*/ ref Command c) {
     return c.commandgroups;
 }
 
-public static bool AllChildCommandsHaveGroup(this ref Command c) {
+internal static bool AllChildCommandsHaveGroup⁔(/*this*/ ref Command c) {
     foreach (var (_, sub) in range(c.commands)) {
         if ((sub.IsAvailableCommand() || sub == c.helpCommand) && sub.GroupID == ""u8) {
             return false;
@@ -1182,7 +1147,7 @@ public static bool AllChildCommandsHaveGroup(this ref Command c) {
     return true;
 }
 
-public static bool ContainsGroup(this ref Command c, @string groupID) {
+internal static bool ContainsGroup⁔(/*this*/ ref Command c, @string groupID) {
     foreach (var (_, x) in range(c.commandgroups)) {
         if (x.ID == groupID) {
             return true;
@@ -1191,13 +1156,13 @@ public static bool ContainsGroup(this ref Command c, @string groupID) {
     return false;
 }
 
-public static void AddGroup(this ref Command c, params ꓸꓸꓸжGroup groupsʗp) {
+internal static void AddGroup⁔(/*this*/ ref Command c, params ꓸꓸꓸжGroup groupsʗp) {
     var groups = groupsʗp.sslice();
 
     c.commandgroups = appendꓸꓸꓸ(c.commandgroups, groups);
 }
 
-public static void RemoveCommand(this ref Command c, params ꓸꓸꓸжCommand cmdsʗp) {
+internal static void RemoveCommand⁔(/*this*/ ref Command c, params ꓸꓸꓸжCommand cmdsʗp) {
     var cmds = cmdsʗp.sslice();
     var commandsᴷ = new stackAppend<ж<Command>>(moves: true);
 
@@ -1214,7 +1179,7 @@ main:
 continue_main:;
     }
 break_main:;
-    commands = move2heap(commandsᴷ, commands);
+    commands = builtin.move2heap(commandsᴷ, commands);
     c.commands = commands;
     c.commandsMaxUseLen = 0;
     c.commandsMaxCommandPathLen = 0;
@@ -1235,59 +1200,61 @@ break_main:;
     }
 }
 
-public static void Print(this ref Command c, params ꓸꓸꓸany iʗp) {
-    var i = iʗp.sslice();
+internal static void Print⁔(/*this*/ ref Command c, params ꓸꓸꓸany iʗp) {
+    var i = iʗp;
 
     fmt.Fprint(c.OutOrStderr(), i.ꓸꓸꓸ);
 }
 
-public static void Println(this ref Command c, params ꓸꓸꓸany iʗp) {
-    var i = iʗp.sslice();
+internal static void Println⁔(/*this*/ ref Command c, params ꓸꓸꓸany iʗp) {
+    var i = iʗp;
 
     c.Print(fmt.Sprintln(i.ꓸꓸꓸ));
 }
 
-public static void Printf(this ref Command c, @string format, params ꓸꓸꓸany iʗp) {
-    var i = iʗp.sslice();
+internal static void Printf⁔(/*this*/ ref Command c, @string format, params ꓸꓸꓸany iʗp) {
+    var i = iʗp;
 
     c.Print(fmt.Sprintf(format, i.ꓸꓸꓸ));
 }
 
-public static void PrintErr(this ref Command c, params ꓸꓸꓸany iʗp) {
-    var i = iʗp.sslice();
+internal static void PrintErr⁔(/*this*/ ref Command c, params ꓸꓸꓸany iʗp) {
+    var i = iʗp;
 
     fmt.Fprint(c.ErrOrStderr(), i.ꓸꓸꓸ);
 }
 
-public static void PrintErrln(this ref Command c, params ꓸꓸꓸany iʗp) {
-    var i = iʗp.sslice();
+internal static void PrintErrln⁔(/*this*/ ref Command c, params ꓸꓸꓸany iʗp) {
+    var i = iʗp;
 
     c.PrintErr(fmt.Sprintln(i.ꓸꓸꓸ));
 }
 
-public static void PrintErrf(this ref Command c, @string format, params ꓸꓸꓸany iʗp) {
-    var i = iʗp.sslice();
+internal static void PrintErrf⁔(/*this*/ ref Command c, @string format, params ꓸꓸꓸany iʗp) {
+    var i = iʗp;
 
     c.PrintErr(fmt.Sprintf(format, i.ꓸꓸꓸ));
 }
 
-public static @string CommandPath(this ref Command c) {
+internal static @string CommandPath⁔(/*this*/ ref Command c) {
     if (c.HasParent()) {
         return c.Parent().CommandPath() + " "u8 + c.Name();
     }
     return c.DisplayName();
 }
 
-public static @string DisplayName(this ref Command c) {
+internal static @string DisplayName⁔(/*this*/ ref Command c) {
     var (displayName, ok) = c.Annotations[CommandDisplayNameAnnotation, ꟷ]; if (ok) {
         return displayName;
     }
     return c.Name();
 }
 
-public static @string UseLine(this ref Command c) {
+internal static @string UseLine⁔(/*this*/ ref Command c) {
     @string useline = default;
-    @string use = strings.Replace(c.Use, c.Name(), c.DisplayName(), 1);
+    var evalᴛ1 = c.Name();
+    var evalᴛ2 = c.DisplayName();
+    @string use = strings.Replace(c.Use, evalᴛ1, evalᴛ2, 1);
     if (c.HasParent()) {
         useline = c.parent.CommandPath() + " "u8 + use;
     } else {
@@ -1305,18 +1272,18 @@ public static @string UseLine(this ref Command c) {
 // Hoisted @string literals (single allocation; Go keeps these in RODATA)
 internal static readonly object debugFlagsCalledOnˢ = (@string)"DebugFlags called on"u8;
 
-public static void DebugFlags(this ж<Command> Ꮡc) {
+internal static void DebugFlags⁔(/*this*/ ж<Command> Ꮡc) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     c.Println(debugFlagsCalledOnˢ, c.Name());
     ref var debugflags = ref heap<Action<ж<Command>>>(out var Ꮡdebugflags);
 
-    debugflags = (ж<Command> x) => {
+    debugflags = [GoFunc("(*Command).DebugFlags.func1")] (ж<Command> x) => {
         if (x.HasFlags() || x.HasPersistentFlags()) {
             Ꮡc.Value.Println(x.Name());
         }
         if (x.HasFlags()) {
-            x.flags.VisitAll((ж<flag.Flag> f) => {
+            x.flags.VisitAll([GoFunc("(*Command).DebugFlags.func1.1")] (ж<flag.Flag> f) => {
                 if (x.HasPersistentFlags() && x.persistentFlag(f.Name) != nil) {
                     Ꮡc.Value.Println("  -" + f.Shorthand + ",", "--" + f.Name, "[" + f.DefValue + "]", (@string)""u8, (~f).Value, (@string)"  [LP]");
                 } else {
@@ -1325,7 +1292,7 @@ public static void DebugFlags(this ж<Command> Ꮡc) {
             });
         }
         if (x.HasPersistentFlags()) {
-            x.pflags.VisitAll((ж<flag.Flag> f) => {
+            x.pflags.VisitAll([GoFunc("(*Command).DebugFlags.func1.2")] (ж<flag.Flag> f) => {
                 if (x.HasFlags()) {
                     if (x.flags.Lookup(f.Name) == nil) {
                         Ꮡc.Value.Println("  -" + f.Shorthand + ",", "--" + f.Name, "[" + f.DefValue + "]", (@string)""u8, (~f).Value, (@string)"  [P]");
@@ -1346,7 +1313,7 @@ public static void DebugFlags(this ж<Command> Ꮡc) {
     debugflags(Ꮡc);
 }
 
-public static @string Name(this ref Command c) {
+internal static @string Name⁔(/*this*/ ref Command c) {
     @string name = c.Use;
     nint i = strings.Index(name, " ");
     if (i >= 0) {
@@ -1355,7 +1322,7 @@ public static @string Name(this ref Command c) {
     return name;
 }
 
-public static bool HasAlias(this ref Command c, @string s) {
+internal static bool HasAlias⁔(/*this*/ ref Command c, @string s) {
     foreach (var (_, a) in range(c.Aliases)) {
         if (commandNameMatches(a, s)) {
             return true;
@@ -1364,14 +1331,14 @@ public static bool HasAlias(this ref Command c, @string s) {
     return false;
 }
 
-public static @string CalledAs(this ref Command c) {
+internal static @string CalledAs⁔(/*this*/ ref Command c) {
     if (c.commandCalledAs.called) {
         return c.commandCalledAs.name;
     }
     return "";
 }
 
-internal static bool hasNameOrAliasPrefix(this ref Command c, @string prefix) {
+internal static bool hasNameOrAliasPrefix⁔(/*this*/ ref Command c, @string prefix) {
     if (strings.HasPrefix(c.Name(), prefix)) {
         c.commandCalledAs.name = c.Name();
         return true;
@@ -1385,23 +1352,23 @@ internal static bool hasNameOrAliasPrefix(this ref Command c, @string prefix) {
     return false;
 }
 
-public static @string NameAndAliases(this ref Command c) {
+internal static @string NameAndAliases⁔(/*this*/ ref Command c) {
     return strings.Join(appendꓸꓸꓸ(slice<@string>([c.Name()]), c.Aliases), ", ");
 }
 
-public static bool HasExample(this ref Command c) {
+internal static bool HasExample⁔(/*this*/ ref Command c) {
     return len(c.Example) > 0;
 }
 
-public static bool Runnable(this ref Command c) {
+internal static bool Runnable⁔(/*this*/ ref Command c) {
     return c.Run != nil || c.RunE != nil;
 }
 
-public static bool HasSubCommands(this ref Command c) {
+internal static bool HasSubCommands⁔(/*this*/ ref Command c) {
     return len(c.commands) > 0;
 }
 
-public static bool IsAvailableCommand(this ж<Command> Ꮡc) {
+internal static bool IsAvailableCommand⁔(/*this*/ ж<Command> Ꮡc) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     if (len(c.Deprecated) != 0 || c.Hidden) {
@@ -1419,7 +1386,7 @@ public static bool IsAvailableCommand(this ж<Command> Ꮡc) {
     return false;
 }
 
-public static bool IsAdditionalHelpTopicCommand(this ref Command c) {
+internal static bool IsAdditionalHelpTopicCommand⁔(/*this*/ ref Command c) {
     if (c.Runnable() || len(c.Deprecated) != 0 || c.Hidden) {
         return false;
     }
@@ -1433,7 +1400,7 @@ public static bool IsAdditionalHelpTopicCommand(this ref Command c) {
     return true;
 }
 
-public static bool HasHelpSubCommands(this ref Command c) {
+internal static bool HasHelpSubCommands⁔(/*this*/ ref Command c) {
     foreach (var (_, sub) in range(c.commands)) {
         if (sub.IsAdditionalHelpTopicCommand()) {
             return true;
@@ -1443,7 +1410,7 @@ public static bool HasHelpSubCommands(this ref Command c) {
     return false;
 }
 
-public static bool HasAvailableSubCommands(this ref Command c) {
+internal static bool HasAvailableSubCommands⁔(/*this*/ ref Command c) {
     foreach (var (_, sub) in range(c.commands)) {
         if (sub.IsAvailableCommand()) {
             return true;
@@ -1453,15 +1420,15 @@ public static bool HasAvailableSubCommands(this ref Command c) {
     return false;
 }
 
-public static bool HasParent(this ref Command c) {
+internal static bool HasParent⁔(/*this*/ ref Command c) {
     return c.parent != nil;
 }
 
-public static Func<ж<flag.FlagSet>, @string, flag.NormalizedName> GlobalNormalizationFunc(this ref Command c) {
+internal static Func<ж<flag.FlagSet>, @string, flag.NormalizedName> GlobalNormalizationFunc⁔(/*this*/ ref Command c) {
     return c.globNormFunc;
 }
 
-public static ж<flag.FlagSet> Flags(this ref Command c) {
+internal static ж<flag.FlagSet> Flags⁔(/*this*/ ref Command c) {
     if (c.flags == nil) {
         c.flags = flag.NewFlagSet(c.DisplayName(), flag.ContinueOnError);
         if (c.flagErrorBuf == nil) {
@@ -1473,7 +1440,7 @@ public static ж<flag.FlagSet> Flags(this ref Command c) {
     return c.flags;
 }
 
-public static ж<flag.FlagSet> LocalNonPersistentFlags(this ж<Command> Ꮡc) {
+internal static ж<flag.FlagSet> LocalNonPersistentFlags⁔(/*this*/ ж<Command> Ꮡc) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     var persistentFlags = c.PersistentFlags();
@@ -1481,7 +1448,7 @@ public static ж<flag.FlagSet> LocalNonPersistentFlags(this ж<Command> Ꮡc) {
     var @out = flag.NewFlagSet(c.DisplayName(), flag.ContinueOnError);
     var outʗ1 = @out;
     var persistentFlagsʗ1 = persistentFlags;
-    Ꮡc.LocalFlags().VisitAll((ж<flag.Flag> f) => {
+    Ꮡc.LocalFlags().VisitAll([GoFunc("(*Command).LocalNonPersistentFlags.func1")] (ж<flag.Flag> f) => {
         if (persistentFlagsʗ1.Lookup(f.Name) == nil) {
             outʗ1.AddFlag(f);
         }
@@ -1489,7 +1456,7 @@ public static ж<flag.FlagSet> LocalNonPersistentFlags(this ж<Command> Ꮡc) {
     return @out;
 }
 
-public static ж<flag.FlagSet> LocalFlags(this ж<Command> Ꮡc) {
+internal static ж<flag.FlagSet> LocalFlags⁔(/*this*/ ж<Command> Ꮡc) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     Ꮡc.mergePersistentFlags();
@@ -1501,12 +1468,13 @@ public static ж<flag.FlagSet> LocalFlags(this ж<Command> Ꮡc) {
         }
         c.lflags.SetOutput(new bytes_BufferжWriter(c.flagErrorBuf));
     }
-    c.lflags.SortFlags = c.Flags().SortFlags;
+    var evalᴛ1 = c.Flags();
+    c.lflags.SortFlags = evalᴛ1.SortFlags;
     if (c.globNormFunc != nil) {
         c.lflags.SetNormalizeFunc(c.globNormFunc);
     }
 
-    var addToLocal = (ж<flag.Flag> f) => {
+    var addToLocal = [GoFunc("(*Command).LocalFlags.func1")] (ж<flag.Flag> f) => {
         if (Ꮡc.Value.lflags.Lookup(f.Name) == nil && f != Ꮡc.Value.parentsPflags.Lookup(f.Name)) {
             Ꮡc.Value.lflags.AddFlag(f);
         }
@@ -1516,7 +1484,7 @@ public static ж<flag.FlagSet> LocalFlags(this ж<Command> Ꮡc) {
     return c.lflags;
 }
 
-public static ж<flag.FlagSet> InheritedFlags(this ж<Command> Ꮡc) {
+internal static ж<flag.FlagSet> InheritedFlags⁔(/*this*/ ж<Command> Ꮡc) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     Ꮡc.mergePersistentFlags();
@@ -1535,7 +1503,7 @@ public static ж<flag.FlagSet> InheritedFlags(this ж<Command> Ꮡc) {
     }
 
     var localʗ1 = local;
-    c.parentsPflags.VisitAll((ж<flag.Flag> f) => {
+    c.parentsPflags.VisitAll([GoFunc("(*Command).InheritedFlags.func1")] (ж<flag.Flag> f) => {
         if (Ꮡc.Value.iflags.Lookup(f.Name) == nil && localʗ1.Lookup(f.Name) == nil) {
             Ꮡc.Value.iflags.AddFlag(f);
         }
@@ -1543,11 +1511,11 @@ public static ж<flag.FlagSet> InheritedFlags(this ж<Command> Ꮡc) {
     return c.iflags;
 }
 
-public static ж<flag.FlagSet> NonInheritedFlags(this ж<Command> Ꮡc) {
+internal static ж<flag.FlagSet> NonInheritedFlags⁔(/*this*/ ж<Command> Ꮡc) {
     return Ꮡc.LocalFlags();
 }
 
-public static ж<flag.FlagSet> PersistentFlags(this ref Command c) {
+internal static ж<flag.FlagSet> PersistentFlags⁔(/*this*/ ref Command c) {
     if (c.pflags == nil) {
         c.pflags = flag.NewFlagSet(c.DisplayName(), flag.ContinueOnError);
         if (c.flagErrorBuf == nil) {
@@ -1558,7 +1526,7 @@ public static ж<flag.FlagSet> PersistentFlags(this ref Command c) {
     return c.pflags;
 }
 
-public static void ResetFlags(this ref Command c) {
+internal static void ResetFlags⁔(/*this*/ ref Command c) {
     c.flagErrorBuf = @new<bytes.Buffer>();
     c.flagErrorBuf.Reset();
     c.flags = flag.NewFlagSet(c.DisplayName(), flag.ContinueOnError);
@@ -1571,39 +1539,39 @@ public static void ResetFlags(this ref Command c) {
     c.parentsPflags = default;
 }
 
-public static bool HasFlags(this ref Command c) {
+internal static bool HasFlags⁔(/*this*/ ref Command c) {
     return c.Flags().HasFlags();
 }
 
-public static bool HasPersistentFlags(this ref Command c) {
+internal static bool HasPersistentFlags⁔(/*this*/ ref Command c) {
     return c.PersistentFlags().HasFlags();
 }
 
-public static bool HasLocalFlags(this ж<Command> Ꮡc) {
+internal static bool HasLocalFlags⁔(/*this*/ ж<Command> Ꮡc) {
     return Ꮡc.LocalFlags().HasFlags();
 }
 
-public static bool HasInheritedFlags(this ж<Command> Ꮡc) {
+internal static bool HasInheritedFlags⁔(/*this*/ ж<Command> Ꮡc) {
     return Ꮡc.InheritedFlags().HasFlags();
 }
 
-public static bool HasAvailableFlags(this ref Command c) {
+internal static bool HasAvailableFlags⁔(/*this*/ ref Command c) {
     return c.Flags().HasAvailableFlags();
 }
 
-public static bool HasAvailablePersistentFlags(this ref Command c) {
+internal static bool HasAvailablePersistentFlags⁔(/*this*/ ref Command c) {
     return c.PersistentFlags().HasAvailableFlags();
 }
 
-public static bool HasAvailableLocalFlags(this ж<Command> Ꮡc) {
+internal static bool HasAvailableLocalFlags⁔(/*this*/ ж<Command> Ꮡc) {
     return Ꮡc.LocalFlags().HasAvailableFlags();
 }
 
-public static bool HasAvailableInheritedFlags(this ж<Command> Ꮡc) {
+internal static bool HasAvailableInheritedFlags⁔(/*this*/ ж<Command> Ꮡc) {
     return Ꮡc.InheritedFlags().HasAvailableFlags();
 }
 
-public static ж<flag.Flag> /*flag*/ Flag(this ж<Command> Ꮡc, @string name) {
+internal static ж<flag.Flag> /*flag*/ Flag⁔(/*this*/ ж<Command> Ꮡc, @string name) {
     ж<flag.Flag> flagΔ1 = default;
     ref var c = ref Ꮡc.DerefOrNull();
 
@@ -1616,7 +1584,7 @@ public static ж<flag.Flag> /*flag*/ Flag(this ж<Command> Ꮡc, @string name) {
     return flagΔ1;
 }
 
-internal static ж<flag.Flag> /*flag*/ persistentFlag(this ж<Command> Ꮡc, @string name) {
+internal static ж<flag.Flag> /*flag*/ persistentFlag⁔(/*this*/ ж<Command> Ꮡc, @string name) {
     ж<flag.Flag> flagΔ1 = default;
     ref var c = ref Ꮡc.DerefOrNull();
 
@@ -1631,7 +1599,7 @@ internal static ж<flag.Flag> /*flag*/ persistentFlag(this ж<Command> Ꮡc, @st
     return flagΔ1;
 }
 
-public static error ParseFlags(this ж<Command> Ꮡc, slice<@string> args) {
+internal static error ParseFlags⁔(/*this*/ ж<Command> Ꮡc, slice<@string> args) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     if (c.DisableFlagParsing) {
@@ -1654,11 +1622,11 @@ public static error ParseFlags(this ж<Command> Ꮡc, slice<@string> args) {
     return err;
 }
 
-public static ж<Command> Parent(this ref Command c) {
+internal static ж<Command> Parent⁔(/*this*/ ref Command c) {
     return c.parent;
 }
 
-internal static void mergePersistentFlags(this ж<Command> Ꮡc) {
+internal static void mergePersistentFlags⁔(/*this*/ ж<Command> Ꮡc) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     Ꮡc.updateParentsPflags();
@@ -1666,7 +1634,7 @@ internal static void mergePersistentFlags(this ж<Command> Ꮡc) {
     c.Flags().AddFlagSet(c.parentsPflags);
 }
 
-internal static void updateParentsPflags(this ж<Command> Ꮡc) {
+internal static void updateParentsPflags⁔(/*this*/ ж<Command> Ꮡc) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     if (c.parentsPflags == nil) {
@@ -1681,12 +1649,11 @@ internal static void updateParentsPflags(this ж<Command> Ꮡc) {
 
     Ꮡc.Root().PersistentFlags().AddFlagSet(flag.CommandLine);
 
-    c.VisitParents((ж<Command> parent) => {
-        Ꮡc.Value.parentsPflags.AddFlagSet(parent.PersistentFlags());
+    c.VisitParents([GoFunc("(*Command).updateParentsPflags.func1")] (ж<Command> parent) => {
+        var evalᴛ1 = parent.PersistentFlags();
+        Ꮡc.Value.parentsPflags.AddFlagSet(evalᴛ1);
     });
 }
-
-} partial class cobra_package {
 
 internal static bool commandNameMatches(@string s, @string t) {
     if (EnableCaseInsensitive) {

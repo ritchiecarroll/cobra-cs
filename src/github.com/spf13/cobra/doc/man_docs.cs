@@ -13,7 +13,7 @@
 // limitations under the License.
 
 // Converted from Go source: "doc/man_docs.go" in module github.com/spf13/cobra@v1.10.2.
-// Modified from the original by conversion to C# with go2cs 1.26.11.1.
+// Modified from the original by conversion to C# with go2cs 1.26.12.1.
 
 namespace go.github.com.spf13.cobra;
 
@@ -43,47 +43,42 @@ public static error GenManTree(ж<cobra.Command> cmd, ж<GenManHeader> header, @
     ));
 }
 
-public static error GenManTreeFromOpts(ж<cobra.Command> Ꮡcmd, GenManTreeOptions opts) {
-    GoFrame ᒐ = default;
-    try {
-        ref var cmd = ref Ꮡcmd.DerefOrNull();
+public static error GenManTreeFromOpts(ж<cobra.Command> Ꮡcmd, GenManTreeOptions opts) { GoFrame ᒐ = default; try {
+    ref var cmd = ref Ꮡcmd.DerefOrNull();
 
-        var header = opts.Header;
-        if (header == nil) {
-            header = Ꮡ(new GenManHeader());
-        }
-        foreach (var (_, c) in range(cmd.Commands())) {
-            if (!c.IsAvailableCommand() || c.IsAdditionalHelpTopicCommand()) {
-                continue;
-            }
-            var errΔ1 = GenManTreeFromOpts(c, opts); if (errΔ1 != nil) {
-                return errΔ1;
-            }
-        }
-        @string section = "1";
-        if (header.Section != ""u8) {
-            section = header.Section;
-        }
-
-        @string separator = "_";
-        if (opts.CommandSeparator != ""u8) {
-            separator = opts.CommandSeparator;
-        }
-        @string basename = strings.ReplaceAll(cmd.CommandPath(), " ", separator);
-        @string filename = filepath.Join(opts.Path, basename + "." + section);
-        var (f, err) = os.Create(filename);
-        if (err != nil) {
-            return err;
-        }
-        var fʗ1 = f;
-        defer(() => fʗ1.Close(), ref ᒐ);
-
-        ref var headerCopy = ref heap<GenManHeader>(header.Value, out var ᏑheaderCopy);
-        return GenMan(Ꮡcmd, ᏑheaderCopy, new os.FileжWriter(f));
+    var header = opts.Header;
+    if (header == nil) {
+        header = Ꮡ(new GenManHeader());
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+    foreach (var (_, c) in range(cmd.Commands())) {
+        if (!c.IsAvailableCommand() || c.IsAdditionalHelpTopicCommand()) {
+            continue;
+        }
+        var errΔ1 = GenManTreeFromOpts(c, opts); if (errΔ1 != nil) {
+            return errΔ1;
+        }
+    }
+    @string section = "1";
+    if (header.Section != ""u8) {
+        section = header.Section;
+    }
+
+    @string separator = "_";
+    if (opts.CommandSeparator != ""u8) {
+        separator = opts.CommandSeparator;
+    }
+    @string basename = strings.ReplaceAll(cmd.CommandPath(), " ", separator);
+    @string filename = filepath.Join(opts.Path, basename + "." + section);
+    var (f, err) = os.Create(filename);
+    if (err != nil) {
+        return err;
+    }
+    var fʗ1 = f;
+    defer(() => fʗ1.Close(), ref ᒐ);
+
+    ref var headerCopy = ref heap<GenManHeader>(header.Value, out var ᏑheaderCopy);
+    return GenMan(Ꮡcmd, ᏑheaderCopy, new os.FileжWriter(f));
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
 partial struct GenManTreeOptions {
     public ж<GenManHeader> Header;
@@ -100,7 +95,7 @@ partial struct GenManHeader {
     public @string Manual;
 }
 
-public static error GenMan(ж<cobra.Command> Ꮡcmd, ж<GenManHeader> Ꮡheader, io.Writer w) {
+public static partial error GenMan(ж<cobra.Command> Ꮡcmd, ж<GenManHeader> Ꮡheader, io.Writer w) {
     ref var cmd = ref Ꮡcmd.DerefOrNull();
     ref var header = ref Ꮡheader.DerefOrNull();
 
@@ -164,7 +159,7 @@ internal static void manPreamble(io.StringWriter buf, ref GenManHeader header, �
 internal static void manPrintFlags(io.StringWriter buf, ж<pflag.FlagSet> Ꮡflags) {
     ref var flags = ref Ꮡflags.DerefOrNull();
 
-    flags.VisitAll((ж<pflag.Flag> flag) => {
+    flags.VisitAll([GoFunc("manPrintFlags.func1")] (ж<pflag.Flag> flag) => {
         if (len(flag.Deprecated) > 0 || flag.Hidden) {
             return;
         }
@@ -230,7 +225,7 @@ internal static slice<byte> genMan(ж<cobra.Command> Ꮡcmd, ref GenManHeader he
             @string dashParentPath = strings.ReplaceAll(parentPath, " ", "-");
             @string seealso = fmt.Sprintf("**%s(%s)**"u8, dashParentPath, header.Section);
             seealsos = append(seealsosᴷ, seealsos, seealso);
-            cmd.VisitParents((ж<cobra.Command> c) => {
+            cmd.VisitParents([GoFunc("genMan.func1")] (ж<cobra.Command> c) => {
                 if (c.DisableAutoGenTag) {
                     Ꮡcmd.Value.DisableAutoGenTag = c.DisableAutoGenTag;
                 }

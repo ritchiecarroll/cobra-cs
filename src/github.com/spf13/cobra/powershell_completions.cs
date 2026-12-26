@@ -13,7 +13,7 @@
 // limitations under the License.
 
 // Converted from Go source: "powershell_completions.go" in module github.com/spf13/cobra@v1.10.2.
-// Modified from the original by conversion to C# with go2cs 1.26.11.1.
+// Modified from the original by conversion to C# with go2cs 1.26.12.1.
 
 namespace go.github.com.spf13;
 
@@ -22,7 +22,6 @@ using fmt = fmt_package;
 using io = io_package;
 using os = os_package;
 using strings = strings_package;
-using static cobra_package;
 
 partial class cobra_package {
 
@@ -320,47 +319,40 @@ Register-ArgumentCompleter -CommandName '%[1]s' -ScriptBlock ${__%[2]sCompleterB
         ShellCompDirectiveFilterFileExt, ShellCompDirectiveFilterDirs, ShellCompDirectiveKeepOrder, activeHelpEnvVar(name)));
 }
 
-} partial class cobraᴛCommand {
-
-internal static error genPowerShellCompletion(this ref Command c, io.Writer w, bool includeDesc) {
+internal static error genPowerShellCompletion⁔(/*this*/ ref Command c, io.Writer w, bool includeDesc) {
     var buf = @new<bytes.Buffer>();
     genPowerShellComp(new bytes_BufferжStringWriter(buf), c.Name(), includeDesc);
     var (_, err) = buf.WriteTo(w);
     return err;
 }
 
-internal static error genPowerShellCompletionFile(this ж<Command> Ꮡc, @string filename, bool includeDesc) {
-    GoFrame ᒐ = default;
-    try {
-        ref var c = ref Ꮡc.DerefOrNull();
+internal static error genPowerShellCompletionFile⁔(/*this*/ ж<Command> Ꮡc, @string filename, bool includeDesc) { GoFrame ᒐ = default; try {
+    ref var c = ref Ꮡc.DerefOrNull();
 
-        var (outFile, err) = os.Create(filename);
-        if (err != nil) {
-            return err;
-        }
-        var outFileʗ1 = outFile;
-        defer(() => outFileʗ1.Close(), ref ᒐ);
-
-        return c.genPowerShellCompletion(new os.FileжWriter(outFile), includeDesc);
+    var (outFile, err) = os.Create(filename);
+    if (err != nil) {
+        return err;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+    var outFileʗ1 = outFile;
+    defer(() => outFileʗ1.Close(), ref ᒐ);
 
-public static error GenPowerShellCompletionFile(this ж<Command> Ꮡc, @string filename) {
+    return c.genPowerShellCompletion(new os.FileжWriter(outFile), includeDesc);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
+
+internal static error GenPowerShellCompletionFile⁔(/*this*/ ж<Command> Ꮡc, @string filename) {
     return Ꮡc.genPowerShellCompletionFile(filename, false);
 }
 
-public static error GenPowerShellCompletion(this ref Command c, io.Writer w) {
+internal static error GenPowerShellCompletion⁔(/*this*/ ref Command c, io.Writer w) {
     return c.genPowerShellCompletion(w, false);
 }
 
-public static error GenPowerShellCompletionFileWithDesc(this ж<Command> Ꮡc, @string filename) {
+internal static error GenPowerShellCompletionFileWithDesc⁔(/*this*/ ж<Command> Ꮡc, @string filename) {
     return Ꮡc.genPowerShellCompletionFile(filename, true);
 }
 
-public static error GenPowerShellCompletionWithDesc(this ref Command c, io.Writer w) {
+internal static error GenPowerShellCompletionWithDesc⁔(/*this*/ ref Command c, io.Writer w) {
     return c.genPowerShellCompletion(w, true);
 }
 
-} // end cobraᴛCommand
+} // end cobra_package

@@ -14,6 +14,9 @@
 
 using go;
 using static go.github.com.spf13.cobra.doc_package;
+using System.ComponentModel;
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
 
 // For encountered type alias declarations, e.g., `type Table = map[string]int`,
 // go2cs code converter will generate a `global using` statement for the alias in
@@ -58,14 +61,16 @@ using static go.github.com.spf13.cobra.doc_package;
 // or has none - golib, the BCL and hand-written conversions - and reports its own C# position.
 
 // <GoSourcePositionMaps>
-[assembly: GoPositionMap("github.com/spf13/cobra@v1.10.2/doc/man_docs.go", "man_docs.cs", "ACVMggAGEsKCgpSCgpSCpoKCpoKClIKCgoKUpIIAFDSygpSCpoKCpoKClIKUgoKCgoKUlJSCgpSmooKCpsaCgoKCpqKCgpSCgpSUgpSElJSClIK4goKCgoKUgoKCgriygpaUlIKCgoKUgoKCgoKCgoKCgriCgoKClIKUlIKU", "160-184:1;225-229:1", "", "", "79:21")]
-[assembly: GoPositionMap("github.com/spf13/cobra@v1.10.2/doc/md_docs.go", "md_docs.cs", "ACRAooKCgoKCpoKCgoKClKiCqKKClIKUgoKCgqaCpoKCpoKUgoKCgoKCgoKCgsqClIKClIKCgpSUgpSCAAISgoKCqsKCgpSCuIKCgoKUpIKUgpQ=", "53-53:1;91-95:1;126-126:1;127-127:2", "", "", "153:21")]
-[assembly: GoPositionMap("github.com/spf13/cobra@v1.10.2/doc/rest_docs.go", "rest_docs.cs", "ACI8ooKCgoKCgqaCgoKCgoKUqIKogqiigpSClIKCgpSUgoKCgoKClIKmgoKCpoKUgoKCgoKCgoKCgsqClIKClIKClJSClIIAAhKCgqrCgoKUgriCgoKClKSClIKU2IKCgoKCgoKUgpQ=", "105-109:1;139-139:1", "", "", "164:21")]
-[assembly: GoPositionMap("github.com/spf13/cobra@v1.10.2/doc/util.go", "util.cs", "ABo0ooKUgoKUlKqCgpTqgoI=")]
-[assembly: GoPositionMap("github.com/spf13/cobra@v1.10.2/doc/yaml_docs.go", "yaml_docs.cs", "ADRqgoKCqMKCgpSCuIKCgoKUpIKUgpTYgqiigpSClIKUgqaCpoKClIKCpoKCgoKUgoKCgpSUpoKCgqaClKailIiC3JTKuA==", "54-54:1;55-55:2;89-89:1;152-172:1", "", "163=forceMultiLine/1/1/4;171=forceMultiLine/1/2/2,forceMultiLine/2/2/3", "80:21")]
+[assembly: GoPositionMap("github.com/spf13/cobra@v1.10.2/doc/man_docs.go", "man_docs.cs", "ACVMggAGEqKCgpSCgpSCpoKCpoKClIKCgoKUpIIAETSygpSCpoKCpoKClIKUgoKCgoKUlJSCgpSmooKCpsaCgoKCpqKCgpSCgpSUgpSElJSClIK4goKCgoKUgoKCgriygpaUlIKCgoKUgoKCgoKCgoKCgriCgoKClIKUlIKU", "160-184:1;225-229:1", "", "", "77:17")]
+[assembly: GoPositionMap("github.com/spf13/cobra@v1.10.2/doc/md_docs.go", "md_docs.cs", "ACRAooKCgoKCpoKCgoKClKiCqKKClIKUgoKCgqaCpoKCpoKUgoKCgoKCgoKCgsqClIKClIKCgpSUgpSCAAISgoKCqqKCgpSCuIKCgoKUpIKUgpQ=", "53-53:1;91-95:1;126-126:1;127-127:2", "", "", "151:17")]
+[assembly: GoPositionMap("github.com/spf13/cobra@v1.10.2/doc/rest_docs.go", "rest_docs.cs", "ACI8ooKCgoKCgqaCgoKCgoKUqIKogqiigpSClIKCgpSUgoKCgoKClIKmgoKCpoKUgoKCgoKCgoKCgsqClIKClIKClJSClIIAAhKCgqqigoKUgriCgoKClKSClIKUqIKCgoKCgoKUgpQ=", "105-109:1;139-139:1", "", "", "162:17")]
+[assembly: GoPositionMap("github.com/spf13/cobra@v1.10.2/doc/util.go", "util.cs", "ABk0ooKUgoKUlKqCgpTKgoI=")]
+[assembly: GoPositionMap("github.com/spf13/cobra@v1.10.2/doc/yaml_docs.go", "yaml_docs.cs", "ADRqgoKCqKKCgpSCuIKCgoKUpIKUgpSogqiigpSClIKUgqaCpoKClIKCpoKCgoKUgoKCgpSUpoKCgqaClKailIiC7JTquA==", "54-54:1;55-55:2;89-89:1;152-172:1", "", "158=forceMultiLine/1/1/4;167=forceMultiLine/1/2/2,forceMultiLine/2/2/3", "78:17")]
 // </GoSourcePositionMaps>
 
 namespace go.github.com.spf13.cobra;
+
+using static global::go.github.com.spf13.cobra.doc_package;
 
 [GoPackage("doc", ImportPath = "github.com/spf13/cobra/doc")]
 public static partial class doc_package
@@ -96,7 +101,7 @@ public static partial class doc_package
     [GoInit] internal static void initᴛᴛimportꓸgithub_comꓸcpuguy83ꓸgo_md2manꓸv2ꓸmd2man() => builtin.initPackage(typeof(global::go.github.com.cpuguy83.go_md2man.v2.md2man_package));
     [GoInit] internal static void initᴛᴛimportꓸgithub_comꓸspf13ꓸcobra() => builtin.initPackage(typeof(global::go.github.com.spf13.cobra_package));
     [GoInit] internal static void initᴛᴛimportꓸgithub_comꓸspf13ꓸpflag() => builtin.initPackage(typeof(global::go.github.com.spf13.pflag_package));
-    [GoInit] internal static void initᴛᴛimportꓸgo_yaml_inꓸyamlꓸv3() => builtin.initPackage(typeof(global::go.go.yaml.@in.yaml.yaml_package));
+    [GoInit] internal static void initᴛᴛimportꓸgo_yaml_inꓸyamlꓸv3() => builtin.initPackage(typeof(global::go.go.yaml.@in.yaml.v3.yaml_package));
     [GoInit] internal static void initᴛᴛimportꓸio() => builtin.initPackage(typeof(io_package));
     [GoInit] internal static void initᴛᴛimportꓸos() => builtin.initPackage(typeof(os_package));
     [GoInit] internal static void initᴛᴛimportꓸpathꓸfilepath() => builtin.initPackage(typeof(path.filepath_package));
@@ -114,5 +119,17 @@ public static partial class doc_package
 // in Go's declaration order.
 
 // <MethodHolders>
-[GoMethodHost(typeof(doc_package.byName)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class docᴛbyName;
+[GoMethodHost(typeof(doc_package.byName)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class docᴛbyName;
 // </MethodHolders>
+
+// A Go method's body sits in its package class beside its type, named with a trailing U+2054 (`String⁔`),
+// which no Go identifier can spell. The Go-named extension method its holder declares is a one-line
+// forwarder to that body: every call, interface and method set reads the forwarder, and the runtime names
+// the body's frame as the Go method.
+// <MethodForwarders>
+partial class docᴛbyName {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static nint Len(this byName s) => doc_package.Len⁔(s);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void Swap(this byName s, nint i, nint j) => doc_package.Swap⁔(s, i, j);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static bool Less(this byName s, nint i, nint j) => doc_package.Less⁔(s, i, j);
+}
+// </MethodForwarders>

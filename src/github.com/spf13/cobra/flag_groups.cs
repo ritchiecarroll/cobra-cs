@@ -13,7 +13,7 @@
 // limitations under the License.
 
 // Converted from Go source: "flag_groups.go" in module github.com/spf13/cobra@v1.10.2.
-// Modified from the original by conversion to C# with go2cs 1.26.11.1.
+// Modified from the original by conversion to C# with go2cs 1.26.12.1.
 
 namespace go.github.com.spf13;
 
@@ -23,8 +23,7 @@ using strings = strings_package;
 using flag = go.github.com.spf13.pflag_package;
 using go.github.com.spf13;
 using pflag = go.github.com.spf13.pflag_package;
-using ꓸꓸꓸstring = Span<@string>;
-using static cobra_package;
+using ꓸꓸꓸstring = variadic<@string>;
 
 partial class cobra_package {
 
@@ -32,9 +31,7 @@ internal static readonly @string requiredAsGroupAnnotation = "cobra_annotation_r
 internal static readonly @string oneRequiredAnnotation = "cobra_annotation_one_required"u8;
 internal static readonly @string mutuallyExclusiveAnnotation = "cobra_annotation_mutually_exclusive"u8;
 
-} partial class cobraᴛCommand {
-
-public static void MarkFlagsRequiredTogether(this ж<Command> Ꮡc, params ꓸꓸꓸstring flagNamesʗp) {
+internal static void MarkFlagsRequiredTogether⁔(/*this*/ ж<Command> Ꮡc, params ꓸꓸꓸstring flagNamesʗp) {
     var flagNames = flagNamesʗp.slice();
     ref var c = ref Ꮡc.DerefOrNull();
 
@@ -44,13 +41,15 @@ public static void MarkFlagsRequiredTogether(this ж<Command> Ꮡc, params ꓸ�
         if (f == nil) {
             throw panic(fmt.Sprintf("Failed to find flag %q and mark it as being required in a flag group"u8, v));
         }
-        var err = c.Flags().SetAnnotation(v, requiredAsGroupAnnotation, append(f.Annotations[requiredAsGroupAnnotation], strings.Join(flagNames, " "))); if (err != nil) {
+        var evalᴛ1 = c.Flags();
+        var evalᴛ2 = strings.Join(flagNames, " ");
+        var err = evalᴛ1.SetAnnotation(v, requiredAsGroupAnnotation, append(f.Annotations[requiredAsGroupAnnotation], evalᴛ2)); if (err != nil) {
             throw panic(err);
         }
     }
 }
 
-public static void MarkFlagsOneRequired(this ж<Command> Ꮡc, params ꓸꓸꓸstring flagNamesʗp) {
+internal static void MarkFlagsOneRequired⁔(/*this*/ ж<Command> Ꮡc, params ꓸꓸꓸstring flagNamesʗp) {
     var flagNames = flagNamesʗp.slice();
     ref var c = ref Ꮡc.DerefOrNull();
 
@@ -60,13 +59,15 @@ public static void MarkFlagsOneRequired(this ж<Command> Ꮡc, params ꓸꓸꓸs
         if (f == nil) {
             throw panic(fmt.Sprintf("Failed to find flag %q and mark it as being in a one-required flag group"u8, v));
         }
-        var err = c.Flags().SetAnnotation(v, oneRequiredAnnotation, append(f.Annotations[oneRequiredAnnotation], strings.Join(flagNames, " "))); if (err != nil) {
+        var evalᴛ1 = c.Flags();
+        var evalᴛ2 = strings.Join(flagNames, " ");
+        var err = evalᴛ1.SetAnnotation(v, oneRequiredAnnotation, append(f.Annotations[oneRequiredAnnotation], evalᴛ2)); if (err != nil) {
             throw panic(err);
         }
     }
 }
 
-public static void MarkFlagsMutuallyExclusive(this ж<Command> Ꮡc, params ꓸꓸꓸstring flagNamesʗp) {
+internal static void MarkFlagsMutuallyExclusive⁔(/*this*/ ж<Command> Ꮡc, params ꓸꓸꓸstring flagNamesʗp) {
     var flagNames = flagNamesʗp.slice();
     ref var c = ref Ꮡc.DerefOrNull();
 
@@ -76,13 +77,15 @@ public static void MarkFlagsMutuallyExclusive(this ж<Command> Ꮡc, params ꓸ�
         if (f == nil) {
             throw panic(fmt.Sprintf("Failed to find flag %q and mark it as being in a mutually exclusive flag group"u8, v));
         }
-        var err = c.Flags().SetAnnotation(v, mutuallyExclusiveAnnotation, append(f.Annotations[mutuallyExclusiveAnnotation], strings.Join(flagNames, " "))); if (err != nil) {
+        var evalᴛ1 = c.Flags();
+        var evalᴛ2 = strings.Join(flagNames, " ");
+        var err = evalᴛ1.SetAnnotation(v, mutuallyExclusiveAnnotation, append(f.Annotations[mutuallyExclusiveAnnotation], evalᴛ2)); if (err != nil) {
             throw panic(err);
         }
     }
 }
 
-public static error ValidateFlagGroups(this ref Command c) {
+internal static error ValidateFlagGroups⁔(/*this*/ ref Command c) {
     if (c.DisableFlagParsing) {
         return default;
     }
@@ -96,7 +99,7 @@ public static error ValidateFlagGroups(this ref Command c) {
     var groupStatusʗ1 = groupStatus;
     var mutuallyExclusiveGroupStatusʗ1 = mutuallyExclusiveGroupStatus;
     var oneRequiredGroupStatusʗ1 = oneRequiredGroupStatus;
-    flags.VisitAll((ж<flag.Flag> pflag) => {
+    flags.VisitAll([GoFunc("(*Command).ValidateFlagGroups.func1")] (ж<flag.Flag> pflag) => {
         processFlagForGroupAnnotation(flagsʗ1, ref (pflag).DerefOrNull(), requiredAsGroupAnnotation, groupStatusʗ1);
         processFlagForGroupAnnotation(flagsʗ1, ref (pflag).DerefOrNull(), oneRequiredAnnotation, oneRequiredGroupStatusʗ1);
         processFlagForGroupAnnotation(flagsʗ1, ref (pflag).DerefOrNull(), mutuallyExclusiveAnnotation, mutuallyExclusiveGroupStatusʗ1);
@@ -119,8 +122,6 @@ public static error ValidateFlagGroups(this ref Command c) {
     }
     return default;
 }
-
-} partial class cobra_package {
 
 internal static bool hasAllFlags(ж<flag.FlagSet> fs, params ꓸꓸꓸstring flagnamesʗp) {
     var flagnames = flagnamesʗp.sslice();
@@ -231,9 +232,7 @@ internal static slice<@string> sortedKeys(map<@string, map<@string, bool>> m) {
     return keys;
 }
 
-} partial class cobraᴛCommand {
-
-internal static void enforceFlagGroupsForCompletion(this ref Command c) {
+internal static void enforceFlagGroupsForCompletion⁔(/*this*/ ref Command c) {
     if (c.DisableFlagParsing) {
         return;
     }
@@ -246,7 +245,7 @@ internal static void enforceFlagGroupsForCompletion(this ref Command c) {
     var groupStatusʗ1 = groupStatus;
     var mutuallyExclusiveGroupStatusʗ1 = mutuallyExclusiveGroupStatus;
     var oneRequiredGroupStatusʗ1 = oneRequiredGroupStatus;
-    c.Flags().VisitAll((ж<flag.Flag> pflag) => {
+    c.Flags().VisitAll([GoFunc("(*Command).enforceFlagGroupsForCompletion.func1")] (ж<flag.Flag> pflag) => {
         processFlagForGroupAnnotation(flagsʗ1, ref (pflag).DerefOrNull(), requiredAsGroupAnnotation, groupStatusʗ1);
         processFlagForGroupAnnotation(flagsʗ1, ref (pflag).DerefOrNull(), oneRequiredAnnotation, oneRequiredGroupStatusʗ1);
         processFlagForGroupAnnotation(flagsʗ1, ref (pflag).DerefOrNull(), mutuallyExclusiveAnnotation, mutuallyExclusiveGroupStatusʗ1);
@@ -294,4 +293,4 @@ internal static void enforceFlagGroupsForCompletion(this ref Command c) {
     }
 }
 
-} // end cobraᴛCommand
+} // end cobra_package

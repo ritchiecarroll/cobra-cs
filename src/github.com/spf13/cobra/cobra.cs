@@ -13,7 +13,7 @@
 // limitations under the License.
 
 // Converted from Go source: "cobra.go" in module github.com/spf13/cobra@v1.10.2.
-// Modified from the original by conversion to C# with go2cs 1.26.11.1.
+// Modified from the original by conversion to C# with go2cs 1.26.12.1.
 
 namespace go.github.com.spf13;
 
@@ -27,7 +27,7 @@ using template = text.template_package;
 using time = time_package;
 using unicode = unicode_package;
 using text;
-using ꓸꓸꓸAction = Span<Action>;
+using ꓸꓸꓸAction = variadic<Action>;
 
 partial class cobra_package {
 
@@ -95,8 +95,7 @@ public static void OnFinalize(params ꓸꓸꓸAction yʗp) {
 }
 
 public static bool Gt(any a, any b) {
-    int64 left = default;
-    int64 right = default;
+    int64 left = default, right = default;
     var av = reflect.ValueOf(a);
 
     switch (av.Kind()) {
@@ -170,7 +169,7 @@ internal static @string rpad(@string s, nint padding) {
 internal static ж<tmplFunc> tmpl(@string text) {
     return Ꮡ(new tmplFunc(
         tmpl: text,
-        fn: (io.Writer w, any data) => {
+        fn: [GoFunc("tmpl.func1")] (io.Writer w, any data) => {
             var t = template.New("top");
             t.Funcs(templateFuncs);
             var (ᴛ1, ᴛ2) = t.Parse(text);
@@ -228,7 +227,7 @@ public static void CheckErr(any msg) {
     }
 }
 
-public static void WriteStringAndCheck(io.StringWriter b, @string s) {
+public static partial void WriteStringAndCheck(io.StringWriter b, @string s) {
     var (_, err) = b.WriteString(s);
     CheckErr(err);
 }

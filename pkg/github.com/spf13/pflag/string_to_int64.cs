@@ -1,5 +1,5 @@
 // Converted from Go source: "string_to_int64.go" in module github.com/spf13/pflag@v1.0.9.
-// Modified from the original by conversion to C# with go2cs 1.26.11.1.
+// Modified from the original by conversion to C# with go2cs 1.26.12.1.
 
 namespace go.github.com.spf13;
 
@@ -7,7 +7,6 @@ using bytes = bytes_package;
 using fmt = fmt_package;
 using strconv = strconv_package;
 using strings = strings_package;
-using static pflag_package;
 
 partial class pflag_package {
 
@@ -23,9 +22,7 @@ internal static ж<stringToInt64Value> newStringToInt64Value(map<@string, int64>
     return ssv;
 }
 
-} partial class pflagᴛstringToInt64Value {
-
-internal static error Set(this ref stringToInt64Value s, @string val) {
+internal static error Set⁔(/*this*/ ref stringToInt64Value s, @string val) {
     var ss = strings.Split(val, ",");
     var @out = new map<@string, int64>(len(ss));
     foreach (var (_, pair) in range(ss)) {
@@ -50,11 +47,11 @@ internal static error Set(this ref stringToInt64Value s, @string val) {
     return default;
 }
 
-internal static @string Type(this ref stringToInt64Value s) {
+internal static @string Type⁔(/*this*/ ref stringToInt64Value s) {
     return "stringToInt64";
 }
 
-internal static @string String(this ref stringToInt64Value s) {
+internal static @string String⁔(/*this*/ ref stringToInt64Value s) {
     ref var buf = ref heap(new bytes.Buffer(), out var Ꮡbuf);
     nint i = 0;
     foreach (var (k, v) in s.value.ValueSlot) {
@@ -68,8 +65,6 @@ internal static @string String(this ref stringToInt64Value s) {
     }
     return "["u8 + Ꮡbuf.String() + "]"u8;
 }
-
-} partial class pflag_package {
 
 internal static (any, error) stringToInt64Conv(@string val) {
     val = strings.Trim(val, "[]");
@@ -92,9 +87,7 @@ internal static (any, error) stringToInt64Conv(@string val) {
     return (@out, default);
 }
 
-} partial class pflagᴛFlagSet {
-
-public static (map<@string, int64>, error) GetStringToInt64(this ж<FlagSet> Ꮡf, @string name) {
+internal static (map<@string, int64>, error) GetStringToInt64⁔(/*this*/ ж<FlagSet> Ꮡf, @string name) {
     var (val, err) = Ꮡf.getFlagType(name, "stringToInt64", stringToInt64Conv);
     if (err != nil) {
         return (new map<@string, int64>{}, err);
@@ -102,39 +95,35 @@ public static (map<@string, int64>, error) GetStringToInt64(this ж<FlagSet> Ꮡ
     return (val._<map<@string, int64>>(), default);
 }
 
-public static void StringToInt64Var(this ж<FlagSet> Ꮡf, ж<map<@string, int64>> p, @string name, map<@string, int64> value, @string usage) {
+internal static partial void StringToInt64Var⁔(/*this*/ ж<FlagSet> Ꮡf, ж<map<@string, int64>> p, @string name, map<@string, int64> value, @string usage) {
     Ꮡf.VarP(new stringToInt64ValueжValue(newStringToInt64Value(value, p)), name, "", usage);
 }
 
-public static void StringToInt64VarP(this ж<FlagSet> Ꮡf, ж<map<@string, int64>> p, @string name, @string shorthand, map<@string, int64> value, @string usage) {
+internal static partial void StringToInt64VarP⁔(/*this*/ ж<FlagSet> Ꮡf, ж<map<@string, int64>> p, @string name, @string shorthand, map<@string, int64> value, @string usage) {
     Ꮡf.VarP(new stringToInt64ValueжValue(newStringToInt64Value(value, p)), name, shorthand, usage);
 }
 
-} partial class pflag_package {
-
-public static void StringToInt64Var(ж<map<@string, int64>> p, @string name, map<@string, int64> value, @string usage) {
-    CommandLine.VarP(new stringToInt64ValueжValue(newStringToInt64Value(value, p)), name, "", usage);
+public static partial void StringToInt64Var(ж<map<@string, int64>> p, @string name, map<@string, int64> value, @string usage) {
+    var evalᴛ1 = newStringToInt64Value(value, p);
+    CommandLine.VarP(new stringToInt64ValueжValue(evalᴛ1), name, "", usage);
 }
 
-public static void StringToInt64VarP(ж<map<@string, int64>> p, @string name, @string shorthand, map<@string, int64> value, @string usage) {
-    CommandLine.VarP(new stringToInt64ValueжValue(newStringToInt64Value(value, p)), name, shorthand, usage);
+public static partial void StringToInt64VarP(ж<map<@string, int64>> p, @string name, @string shorthand, map<@string, int64> value, @string usage) {
+    var evalᴛ1 = newStringToInt64Value(value, p);
+    CommandLine.VarP(new stringToInt64ValueжValue(evalᴛ1), name, shorthand, usage);
 }
 
-} partial class pflagᴛFlagSet {
-
-public static ж<map<@string, int64>> StringToInt64(this ж<FlagSet> Ꮡf, @string name, map<@string, int64> value, @string usage) {
+internal static ж<map<@string, int64>> StringToInt64⁔(/*this*/ ж<FlagSet> Ꮡf, @string name, map<@string, int64> value, @string usage) {
     ref var p = ref heap<map<@string, int64>>(new map<@string, int64>{}, out var Ꮡp);
     Ꮡf.StringToInt64VarP(Ꮡp, name, "", value, usage);
     return Ꮡp;
 }
 
-public static ж<map<@string, int64>> StringToInt64P(this ж<FlagSet> Ꮡf, @string name, @string shorthand, map<@string, int64> value, @string usage) {
+internal static ж<map<@string, int64>> StringToInt64P⁔(/*this*/ ж<FlagSet> Ꮡf, @string name, @string shorthand, map<@string, int64> value, @string usage) {
     ref var p = ref heap<map<@string, int64>>(new map<@string, int64>{}, out var Ꮡp);
     Ꮡf.StringToInt64VarP(Ꮡp, name, shorthand, value, usage);
     return Ꮡp;
 }
-
-} partial class pflag_package {
 
 public static ж<map<@string, int64>> StringToInt64(@string name, map<@string, int64> value, @string usage) {
     return CommandLine.StringToInt64P(name, "", value, usage);

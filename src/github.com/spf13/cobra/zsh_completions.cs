@@ -13,7 +13,7 @@
 // limitations under the License.
 
 // Converted from Go source: "zsh_completions.go" in module github.com/spf13/cobra@v1.10.2.
-// Modified from the original by conversion to C# with go2cs 1.26.11.1.
+// Modified from the original by conversion to C# with go2cs 1.26.12.1.
 
 namespace go.github.com.spf13;
 
@@ -21,67 +21,57 @@ using bytes = bytes_package;
 using fmt = fmt_package;
 using io = io_package;
 using os = os_package;
-using ꓸꓸꓸstring = Span<@string>;
-using static cobra_package;
+using ꓸꓸꓸstring = variadic<@string>;
 
 partial class cobra_package {
 
-} partial class cobraᴛCommand {
-
-public static error GenZshCompletionFile(this ж<Command> Ꮡc, @string filename) {
+internal static error GenZshCompletionFile⁔(/*this*/ ж<Command> Ꮡc, @string filename) {
     return Ꮡc.genZshCompletionFile(filename, true);
 }
 
-public static error GenZshCompletion(this ref Command c, io.Writer w) {
+internal static error GenZshCompletion⁔(/*this*/ ref Command c, io.Writer w) {
     return c.genZshCompletion(w, true);
 }
 
-public static error GenZshCompletionFileNoDesc(this ж<Command> Ꮡc, @string filename) {
+internal static error GenZshCompletionFileNoDesc⁔(/*this*/ ж<Command> Ꮡc, @string filename) {
     return Ꮡc.genZshCompletionFile(filename, false);
 }
 
-public static error GenZshCompletionNoDesc(this ref Command c, io.Writer w) {
+internal static error GenZshCompletionNoDesc⁔(/*this*/ ref Command c, io.Writer w) {
     return c.genZshCompletion(w, false);
 }
 
-public static error MarkZshCompPositionalArgumentFile(this ref Command c, nint argPosition, params ꓸꓸꓸstring patternsʗp) {
+internal static error MarkZshCompPositionalArgumentFile⁔(/*this*/ ref Command c, nint argPosition, params ꓸꓸꓸstring patternsʗp) {
     var patterns = patternsʗp.sslice();
 
     return default;
 }
 
-public static error MarkZshCompPositionalArgumentWords(this ref Command c, nint argPosition, params ꓸꓸꓸstring wordsʗp) {
+internal static error MarkZshCompPositionalArgumentWords⁔(/*this*/ ref Command c, nint argPosition, params ꓸꓸꓸstring wordsʗp) {
     var words = wordsʗp.sslice();
 
     return default;
 }
 
-internal static error genZshCompletionFile(this ж<Command> Ꮡc, @string filename, bool includeDesc) {
-    GoFrame ᒐ = default;
-    try {
-        ref var c = ref Ꮡc.DerefOrNull();
+internal static error genZshCompletionFile⁔(/*this*/ ж<Command> Ꮡc, @string filename, bool includeDesc) { GoFrame ᒐ = default; try {
+    ref var c = ref Ꮡc.DerefOrNull();
 
-        var (outFile, err) = os.Create(filename);
-        if (err != nil) {
-            return err;
-        }
-        var outFileʗ1 = outFile;
-        defer(() => outFileʗ1.Close(), ref ᒐ);
-
-        return c.genZshCompletion(new os.FileжWriter(outFile), includeDesc);
+    var (outFile, err) = os.Create(filename);
+    if (err != nil) {
+        return err;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+    var outFileʗ1 = outFile;
+    defer(() => outFileʗ1.Close(), ref ᒐ);
 
-internal static error genZshCompletion(this ref Command c, io.Writer w, bool includeDesc) {
+    return c.genZshCompletion(new os.FileжWriter(outFile), includeDesc);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
+
+internal static error genZshCompletion⁔(/*this*/ ref Command c, io.Writer w, bool includeDesc) {
     var buf = @new<bytes.Buffer>();
     genZshComp(new bytes_BufferжStringWriter(buf), c.Name(), includeDesc);
     var (_, err) = buf.WriteTo(w);
     return err;
 }
-
-} partial class cobra_package {
 
 internal static void genZshComp(io.StringWriter buf, @string name, bool includeDesc) {
     @string compCmd = ShellCompRequestCmd;

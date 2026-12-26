@@ -13,7 +13,7 @@
 // limitations under the License.
 
 // Converted from Go source: "doc/md_docs.go" in module github.com/spf13/cobra@v1.10.2.
-// Modified from the original by conversion to C# with go2cs 1.26.11.1.
+// Modified from the original by conversion to C# with go2cs 1.26.12.1.
 
 namespace go.github.com.spf13.cobra;
 
@@ -56,7 +56,7 @@ internal static error printOptions(ж<bytes.Buffer> Ꮡbuf, ж<cobra.Command> cm
 }
 
 public static error GenMarkdown(ж<cobra.Command> cmd, io.Writer w) {
-    return GenMarkdownCustom(cmd, w, (@string s) => s);
+    return GenMarkdownCustom(cmd, w, [GoFunc("GenMarkdown.func1")] (@string s) => s);
 }
 
 public static error GenMarkdownCustom(ж<cobra.Command> Ꮡcmd, io.Writer w, Func<@string, @string> linkHandler) {
@@ -95,7 +95,7 @@ public static error GenMarkdownCustom(ж<cobra.Command> Ꮡcmd, io.Writer w, Fun
             @string link = pname + markdownExtension;
             link = strings.ReplaceAll(link, " ", "_");
             fmt.Fprintf(new bytes_BufferжWriter(buf), "* [%s](%s)\t - %s\n"u8, pname, linkHandler(link), parent.Short);
-            cmd.VisitParents((ж<cobra.Command> c) => {
+            cmd.VisitParents([GoFunc("GenMarkdownCustom.func1")] (ж<cobra.Command> c) => {
                 if (c.DisableAutoGenTag) {
                     Ꮡcmd.Value.DisableAutoGenTag = c.DisableAutoGenTag;
                 }
@@ -124,44 +124,39 @@ public static error GenMarkdownCustom(ж<cobra.Command> Ꮡcmd, io.Writer w, Fun
 }
 
 public static error GenMarkdownTree(ж<cobra.Command> cmd, @string dir) {
-    var identity = @string (@string s) => s;
-    var emptyStr = @string (@string s) => "";
+    var identity = [GoFunc("GenMarkdownTree.func1")] @string (@string s) => s;
+    var emptyStr = [GoFunc("GenMarkdownTree.func2")] @string (@string s) => "";
     return GenMarkdownTreeCustom(cmd, dir, emptyStr, identity);
 }
 
-public static error GenMarkdownTreeCustom(ж<cobra.Command> Ꮡcmd, @string dir, Func<@string, @string> filePrepender, Func<@string, @string> linkHandler) {
-    GoFrame ᒐ = default;
-    try {
-        ref var cmd = ref Ꮡcmd.DerefOrNull();
+public static error GenMarkdownTreeCustom(ж<cobra.Command> Ꮡcmd, @string dir, Func<@string, @string> filePrepender, Func<@string, @string> linkHandler) { GoFrame ᒐ = default; try {
+    ref var cmd = ref Ꮡcmd.DerefOrNull();
 
-        foreach (var (_, c) in range(cmd.Commands())) {
-            if (!c.IsAvailableCommand() || c.IsAdditionalHelpTopicCommand()) {
-                continue;
-            }
-            var errΔ1 = GenMarkdownTreeCustom(c, dir, filePrepender, linkHandler); if (errΔ1 != nil) {
-                return errΔ1;
-            }
+    foreach (var (_, c) in range(cmd.Commands())) {
+        if (!c.IsAvailableCommand() || c.IsAdditionalHelpTopicCommand()) {
+            continue;
         }
-
-        @string basename = strings.ReplaceAll(cmd.CommandPath(), " ", "_") + markdownExtension;
-        @string filename = filepath.Join(dir, basename);
-        var (f, err) = os.Create(filename);
-        if (err != nil) {
-            return err;
+        var errΔ1 = GenMarkdownTreeCustom(c, dir, filePrepender, linkHandler); if (errΔ1 != nil) {
+            return errΔ1;
         }
-        var fʗ1 = f;
-        defer(() => fʗ1.Close(), ref ᒐ);
-
-        var (_, errΔ2) = io.WriteString(new os.FileжWriter(f), filePrepender(filename)); if (errΔ2 != nil) {
-            return errΔ2;
-        }
-        var errΔ3 = GenMarkdownCustom(Ꮡcmd, new os.FileжWriter(f), linkHandler); if (errΔ3 != nil) {
-            return errΔ3;
-        }
-        return default;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+
+    @string basename = strings.ReplaceAll(cmd.CommandPath(), " ", "_") + markdownExtension;
+    @string filename = filepath.Join(dir, basename);
+    var (f, err) = os.Create(filename);
+    if (err != nil) {
+        return err;
+    }
+    var fʗ1 = f;
+    defer(() => fʗ1.Close(), ref ᒐ);
+
+    var (_, errΔ2) = io.WriteString(new os.FileжWriter(f), filePrepender(filename)); if (errΔ2 != nil) {
+        return errΔ2;
+    }
+    var errΔ3 = GenMarkdownCustom(Ꮡcmd, new os.FileжWriter(f), linkHandler); if (errΔ3 != nil) {
+        return errΔ3;
+    }
+    return default;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
 } // end doc_package

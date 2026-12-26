@@ -13,7 +13,7 @@
 // limitations under the License.
 
 // Converted from Go source: "doc/rest_docs.go" in module github.com/spf13/cobra@v1.10.2.
-// Modified from the original by conversion to C# with go2cs 1.26.11.1.
+// Modified from the original by conversion to C# with go2cs 1.26.12.1.
 
 namespace go.github.com.spf13.cobra;
 
@@ -108,7 +108,7 @@ public static error GenReSTCustom(ж<cobra.Command> Ꮡcmd, io.Writer w, Func<@s
             @string pname = parent.CommandPath();
             @ref = strings.ReplaceAll(pname, " ", "_");
             fmt.Fprintf(new bytes_BufferжWriter(buf), "* %s \t - %s\n"u8, linkHandler(pname, @ref), parent.Short);
-            cmd.VisitParents((ж<cobra.Command> c) => {
+            cmd.VisitParents([GoFunc("GenReSTCustom.func1")] (ж<cobra.Command> c) => {
                 if (c.DisableAutoGenTag) {
                     Ꮡcmd.Value.DisableAutoGenTag = c.DisableAutoGenTag;
                 }
@@ -136,44 +136,39 @@ public static error GenReSTCustom(ж<cobra.Command> Ꮡcmd, io.Writer w, Func<@s
 }
 
 public static error GenReSTTree(ж<cobra.Command> cmd, @string dir) {
-    var emptyStr = @string (@string s) => "";
+    var emptyStr = [GoFunc("GenReSTTree.func1")] @string (@string s) => "";
     return GenReSTTreeCustom(cmd, dir, emptyStr, defaultLinkHandler);
 }
 
-public static error GenReSTTreeCustom(ж<cobra.Command> Ꮡcmd, @string dir, Func<@string, @string> filePrepender, Func<@string, @string, @string> linkHandler) {
-    GoFrame ᒐ = default;
-    try {
-        ref var cmd = ref Ꮡcmd.DerefOrNull();
+public static error GenReSTTreeCustom(ж<cobra.Command> Ꮡcmd, @string dir, Func<@string, @string> filePrepender, Func<@string, @string, @string> linkHandler) { GoFrame ᒐ = default; try {
+    ref var cmd = ref Ꮡcmd.DerefOrNull();
 
-        foreach (var (_, c) in range(cmd.Commands())) {
-            if (!c.IsAvailableCommand() || c.IsAdditionalHelpTopicCommand()) {
-                continue;
-            }
-            var errΔ1 = GenReSTTreeCustom(c, dir, filePrepender, linkHandler); if (errΔ1 != nil) {
-                return errΔ1;
-            }
+    foreach (var (_, c) in range(cmd.Commands())) {
+        if (!c.IsAvailableCommand() || c.IsAdditionalHelpTopicCommand()) {
+            continue;
         }
-
-        @string basename = strings.ReplaceAll(cmd.CommandPath(), " ", "_") + ".rst"u8;
-        @string filename = filepath.Join(dir, basename);
-        var (f, err) = os.Create(filename);
-        if (err != nil) {
-            return err;
+        var errΔ1 = GenReSTTreeCustom(c, dir, filePrepender, linkHandler); if (errΔ1 != nil) {
+            return errΔ1;
         }
-        var fʗ1 = f;
-        defer(() => fʗ1.Close(), ref ᒐ);
-
-        var (_, errΔ2) = io.WriteString(new os.FileжWriter(f), filePrepender(filename)); if (errΔ2 != nil) {
-            return errΔ2;
-        }
-        var errΔ3 = GenReSTCustom(Ꮡcmd, new os.FileжWriter(f), linkHandler); if (errΔ3 != nil) {
-            return errΔ3;
-        }
-        return default;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+
+    @string basename = strings.ReplaceAll(cmd.CommandPath(), " ", "_") + ".rst"u8;
+    @string filename = filepath.Join(dir, basename);
+    var (f, err) = os.Create(filename);
+    if (err != nil) {
+        return err;
+    }
+    var fʗ1 = f;
+    defer(() => fʗ1.Close(), ref ᒐ);
+
+    var (_, errΔ2) = io.WriteString(new os.FileжWriter(f), filePrepender(filename)); if (errΔ2 != nil) {
+        return errΔ2;
+    }
+    var errΔ3 = GenReSTCustom(Ꮡcmd, new os.FileжWriter(f), linkHandler); if (errΔ3 != nil) {
+        return errΔ3;
+    }
+    return default;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
 internal static @string indentString(@string s, @string p) {
     slice<byte> res = default;
