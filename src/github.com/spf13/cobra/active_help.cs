@@ -13,7 +13,7 @@
 // limitations under the License.
 
 // Converted from Go source: "active_help.go" in module github.com/spf13/cobra@v1.10.2.
-// Modified from the original by conversion to C# with go2cs 1.26.12.1.
+// Modified from the original by conversion to C# with go2cs 1.26.12.2.
 
 namespace go.github.com.spf13;
 

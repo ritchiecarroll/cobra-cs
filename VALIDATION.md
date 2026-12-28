@@ -11,7 +11,7 @@ Both sides of every reading were built with `-tags purego,safe,noasm`; the conve
 
 | Package | Matched | Disclosed | Input digest | Proof |
 |:--|--:|--:|:--|:--|
-| `github.com/spf13/cobra` | 405 | 0 | `sha256-16f0fae9596f91bce47cb026d15754788514b6b9a3505710363da4a81b96d891` | [index.md](index.md) |
+| `github.com/spf13/cobra` | 405 | 0 | `sha256-292635121dfd15df39791d7052fdda98a0ca8790789a42bd960a715e397b8fae` | [index.md](index.md) |
 
 **Total: 405 matched · 0 disclosed** across 1 package(s).
 

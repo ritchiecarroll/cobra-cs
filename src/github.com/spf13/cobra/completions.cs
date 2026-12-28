@@ -13,7 +13,7 @@
 // limitations under the License.
 
 // Converted from Go source: "completions.go" in module github.com/spf13/cobra@v1.10.2.
-// Modified from the original by conversion to C# with go2cs 1.26.12.1.
+// Modified from the original by conversion to C# with go2cs 1.26.12.2.
 
 global using Completion = go.@string;
 global using CompletionFunc = System.Func<go.ж<go.github.com.spf13.cobra_package.Command>, go.slice<go.@string>, go.@string, (go.slice<go.@string>, go.github.com.spf13.cobra_package.ShellCompDirective)>;

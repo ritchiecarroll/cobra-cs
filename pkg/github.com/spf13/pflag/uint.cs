@@ -1,5 +1,5 @@
 // Converted from Go source: "uint.go" in module github.com/spf13/pflag@v1.0.9.
-// Modified from the original by conversion to C# with go2cs 1.26.12.1.
+// Modified from the original by conversion to C# with go2cs 1.26.12.2.
 
 namespace go.github.com.spf13;
 
