@@ -8,6 +8,7 @@
     <Project Path="github.com.spf13.cobra.csproj" DefaultStartup="true" />
   </Folder>
   <Folder Name="/pkg/">
+    <Project Path="../../../../pkg/github.com/inconshreveable/mousetrap/github.com.inconshreveable.mousetrap.csproj" />
     <Project Path="../../../../pkg/github.com/spf13/pflag/github.com.spf13.pflag.csproj" />
   </Folder>
 </Solution>

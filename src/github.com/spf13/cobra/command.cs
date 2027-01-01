@@ -13,7 +13,7 @@
 // limitations under the License.
 
 // Converted from Go source: "command.go" in module github.com/spf13/cobra@v1.10.2.
-// Modified from the original by conversion to C# with go2cs 1.26.12.2.
+// Modified from the original by conversion to C# with go2cs 1.26.12.3.
 
 namespace go.github.com.spf13;
 
@@ -1280,14 +1280,14 @@ internal static void DebugFlags⁔(/*this*/ ж<Command> Ꮡc) {
 
     debugflags = [GoFunc("(*Command).DebugFlags.func1")] (ж<Command> x) => {
         if (x.HasFlags() || x.HasPersistentFlags()) {
-            Ꮡc.Value.Println(x.Name());
+            Ꮡc.Println(x.Name());
         }
         if (x.HasFlags()) {
             x.flags.VisitAll([GoFunc("(*Command).DebugFlags.func1.1")] (ж<flag.Flag> f) => {
                 if (x.HasPersistentFlags() && x.persistentFlag(f.Name) != nil) {
-                    Ꮡc.Value.Println("  -" + f.Shorthand + ",", "--" + f.Name, "[" + f.DefValue + "]", (@string)""u8, (~f).Value, (@string)"  [LP]");
+                    Ꮡc.Println("  -" + f.Shorthand + ",", "--" + f.Name, "[" + f.DefValue + "]", (@string)""u8, (~f).Value, (@string)"  [LP]");
                 } else {
-                    Ꮡc.Value.Println("  -" + f.Shorthand + ",", "--" + f.Name, "[" + f.DefValue + "]", (@string)""u8, (~f).Value, (@string)"  [L]");
+                    Ꮡc.Println("  -" + f.Shorthand + ",", "--" + f.Name, "[" + f.DefValue + "]", (@string)""u8, (~f).Value, (@string)"  [L]");
                 }
             });
         }
@@ -1295,14 +1295,14 @@ internal static void DebugFlags⁔(/*this*/ ж<Command> Ꮡc) {
             x.pflags.VisitAll([GoFunc("(*Command).DebugFlags.func1.2")] (ж<flag.Flag> f) => {
                 if (x.HasFlags()) {
                     if (x.flags.Lookup(f.Name) == nil) {
-                        Ꮡc.Value.Println("  -" + f.Shorthand + ",", "--" + f.Name, "[" + f.DefValue + "]", (@string)""u8, (~f).Value, (@string)"  [P]");
+                        Ꮡc.Println("  -" + f.Shorthand + ",", "--" + f.Name, "[" + f.DefValue + "]", (@string)""u8, (~f).Value, (@string)"  [P]");
                     }
                 } else {
-                    Ꮡc.Value.Println("  -" + f.Shorthand + ",", "--" + f.Name, "[" + f.DefValue + "]", (@string)""u8, (~f).Value, (@string)"  [P]");
+                    Ꮡc.Println("  -" + f.Shorthand + ",", "--" + f.Name, "[" + f.DefValue + "]", (@string)""u8, (~f).Value, (@string)"  [P]");
                 }
             });
         }
-        Ꮡc.Value.Println(x.flagErrorBuf.OrTypedNil());
+        Ꮡc.Println(x.flagErrorBuf.OrTypedNil());
         if (x.HasSubCommands()) {
             foreach (var (_, y) in range(x.commands)) {
                 Ꮡdebugflags.ValueSlot(y);

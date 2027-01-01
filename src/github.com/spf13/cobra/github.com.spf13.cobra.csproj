@@ -34,9 +34,13 @@
     <InterceptorsNamespaces>$(InterceptorsNamespaces);go2cs.Interceptors</InterceptorsNamespaces>
     <WarningsAsErrors>$(WarningsAsErrors);CS8032;CS8034;CS8784;CS8785;CS9057</WarningsAsErrors>
     <!-- What this package's conversion is a function of; nugetgo-pack.ps1 checks its validation proof names the same -->
-    <GoInputDigest>sha256-292635121dfd15df39791d7052fdda98a0ca8790789a42bd960a715e397b8fae</GoInputDigest>
+    <GoInputDigest Condition="'$(GoTargetOS)' == 'windows'">sha256-f6bfe7771cd9a15d778285f7d8cd2d9894f25cdcf0f09d3def7ffc96356cde9b</GoInputDigest>
+    <GoInputDigest Condition="'$(GoTargetOS)-$(GoTargetArch)' == 'linux-amd64'">sha256-83fee66e7d989c9d4c7972b747841e25f9d188375097c1a6c6cca713485b6737</GoInputDigest>
+    <GoInputDigest Condition="'$(GoTargetOS)-$(GoTargetArch)' == 'darwin-amd64'">sha256-697281bebef70dd44aa102e3e429edee43cc015e391ac92c43e59dcec2befe11</GoInputDigest>
+    <GoInputDigest Condition="'$(GoTargetOS)-$(GoTargetArch)' == 'linux-arm64'">sha256-e0043b5bfb0d35e4792ef1d0908add22145e1088c09ccad967a32a66d7fbf54b</GoInputDigest>
+    <GoInputDigest Condition="'$(GoTargetOS)-$(GoTargetArch)' == 'darwin-arm64'">sha256-e62534aa89f5691a3b523eb625d70c6bb9efbd20672f68c0a156a0d0e989a165</GoInputDigest>
     <!-- The go2cs release that converted this package; go.lib stops a build against go.* packages it is too old for (GO2CS3005) -->
-    <GoConvertedWith>1.26.12.2</GoConvertedWith>
+    <GoConvertedWith>1.26.12.3</GoConvertedWith>
   </PropertyGroup>
 
   <!-- Same-package Go tests run in a separate assembly but retain package-private access. -->
@@ -99,8 +103,24 @@
     </PropertyGroup>
     <ItemGroup>
       <PublishReadyToRunExclude Include="$(AssemblyName).dll" />
+      <_GoOwnAssembly Include="@(ResolvedFileToPublish)" Condition="'%(Filename)%(Extension)'=='$(AssemblyName).dll'" />
       <PublishReadyToRunExclude Include="%(ResolvedFileToPublish.Filename)%(ResolvedFileToPublish.Extension)"
                                 Condition="'%(ResolvedFileToPublish.ReferenceSourceTarget)'=='ProjectReference' AND '%(ResolvedFileToPublish.Extension)'=='.dll' AND !$([System.String]::Copy('%(ResolvedFileToPublish.MSBuildSourceProjectFile)').ToLowerInvariant().StartsWith('$(_GoCoreRoot)'))" />
+    </ItemGroup>
+    <!-- The .NET 10 SDK does not read that list for a composite image: take the assemblies out of the compilation themselves. -->
+    <PropertyGroup>
+      <_GoReadyToRunExclude>;@(PublishReadyToRunExclude);</_GoReadyToRunExclude>
+    </PropertyGroup>
+    <ItemGroup Condition="'$(PublishReadyToRunComposite)'=='true'">
+      <ResolvedFileToPublish Condition="$(_GoReadyToRunExclude.Contains(';%(Filename)%(Extension);'))" PostprocessAssembly="false" />
+    </ItemGroup>
+  </Target>
+
+  <!-- For a composite image some SDKs (11.0) take the main assembly out of the publish, in the image or not: put it back. -->
+  <Target Name="GoKeepOwnAssemblyInPublish" AfterTargets="CreateReadyToRunImages">
+    <ItemGroup>
+      <_GoOwnAssembly Remove="@(ResolvedFileToPublish)" MatchOnMetadata="RelativePath" />
+      <ResolvedFileToPublish Include="@(_GoOwnAssembly)" />
     </ItemGroup>
   </Target>
 
@@ -184,8 +204,27 @@
          correctly contributes nothing. An unguarded item naming an absent file is not a no-op; it
          is CS2001. -->
     <Compile Include="package_info.cs" Condition="Exists('package_info.cs')" />
+    <Compile Include="$(GoTargetOS)/package_info.cs" Condition="Exists('$(GoTargetOS)/package_info.cs')" />
+    <Compile Include="$(GoTargetOS)-$(GoTargetArch)/package_info.cs" Condition="Exists('$(GoTargetOS)-$(GoTargetArch)/package_info.cs')" />
     <!-- Include only .cs files from current folder -->
-    <Compile Include="*.cs" Exclude="package_info.cs" />
+    <!-- The files that differ by system are in a folder for each: windows/, linux/, darwin/, or, where one system's
+         processors differ too, linux-arm64/ and so on. The target's are compiled, and no others. They are named one by
+         one because their order counts: it is the order in which the package's init functions run, as in Go. -->
+    <Compile Include="active_help.cs" />
+    <Compile Include="args.cs" />
+    <Compile Include="bash_completions.cs" />
+    <Compile Include="bash_completionsV2.cs" />
+    <Compile Include="cobra.cs" />
+    <Compile Include="command.cs" />
+    <Compile Include="$(GoTargetOS)/command_notwin.cs" Condition="Exists('$(GoTargetOS)/command_notwin.cs')" />
+    <Compile Include="$(GoTargetOS)/command_win.cs" Condition="Exists('$(GoTargetOS)/command_win.cs')" />
+    <Compile Include="completions.cs" />
+    <Compile Include="fish_completions.cs" />
+    <Compile Include="flag_groups.cs" />
+    <Compile Include="$(GoTargetOS)/package_init.cs" Condition="Exists('$(GoTargetOS)/package_init.cs')" />
+    <Compile Include="powershell_completions.cs" />
+    <Compile Include="shell_completions.cs" />
+    <Compile Include="zsh_completions.cs" />
     <!-- Converted test artifacts share this folder but belong to the colocated
          <name>.tests.csproj, which compiles them. A Go test file is `*_test.go`, so its
          conversion is `*_test.cs`. -->
@@ -214,6 +253,11 @@
     <PackageReference Include="go.time" Version="$(GoStdLibVersion)" />
     <PackageReference Include="go.unicode" Version="$(GoStdLibVersion)" />
     <ProjectReference Include="../../../../pkg/github.com/spf13/pflag/github.com.spf13.pflag.csproj" />
+  </ItemGroup>
+
+  <!-- What this package imports on windows alone. -->
+  <ItemGroup Condition="'$(GoTargetOS)' == 'windows'">
+    <ProjectReference Include="../../../../pkg/github.com/inconshreveable/mousetrap/github.com.inconshreveable.mousetrap.csproj" />
   </ItemGroup>
 
 </Project>

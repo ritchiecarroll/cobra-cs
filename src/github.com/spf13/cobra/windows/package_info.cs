@@ -79,6 +79,7 @@ using System.Runtime.CompilerServices;
 [assembly: GoPositionMap("github.com/spf13/cobra@v1.10.2/bash_completionsV2.go", "bash_completionsV2.cs", "ABowgoKCgqaCgoKmALED4gaigoKUpKqC", "", "", "", "482:17")]
 [assembly: GoPositionMap("github.com/spf13/cobra@v1.10.2/cobra.go", "cobra.cs", "ACFAAChqgqqCgryiqqIAAhCCgpSUtLS2lJS0tLasgoKUlLSkpKaCrIKClKiCgqaCpoKCksyCgoKUgoKClIKUgoKClIKClIKUuqaCgoKmqIKCgrqCgg==", "182-187:1")]
 [assembly: GoPositionMap("github.com/spf13/cobra@v1.10.2/command.go", "command.cs", "AHyaBIKqgqqCroKCqoKqgqqCqIKogoKClKqCqIKogqiCgpaohKiCgoKUqIKCgpSogqqCgoKUgrqCqIKogqiCpoKClIKUpoKClIKUpoKClIKUqqKClIKUgoKCgoKUvIKCpoKUrIKqooKUgpSCgoaCgs6CgqaCpqyCgqikgpSCgpSWgpSsgoKmgpQABBCCgpTMgoKUzIKClKqCgqaClKqCgqaClKqCgqaClKqCgqaClKiCgqaClKaCgoKUpqKCpoKClKaygpSUgpSCgoKClqiogpSCtui8ooKUgpSCgoKWpKiCqIKCgoLopoKsgpSCgoKUlIKClKaCgpSmgoKUgpSCgoKCpqaigoKCgpSCuIamqrKClIKYgoK2goK2goK2graCgqaClJSogoKCgoKCgoKUgoLKqIKCgrqigpSqguaygqaCqoKUgoKqgoaCpoKogoKCgpSCgoKClLiCppSUgoKmgqaCgoiWpoKCgpSClIKCgriCgpSCpoKUgqaCgqaUgoKUgpSCgoKUgpSCgoLKpoKCuIKCvqKCrIKCrKKCqMKCqIKogqiUloKolpiUgoKUlISClIKClKaCgqqCpoKGgoKqgqqCpqaigpSogoKmgoKCgoKUgriClKqChIK2vqKCgoKCgpSUggADEKKCpoKCgoKUlIKUlL6igqaCAAgMgoKClISUgoKCuLaCgoKWgqaCgtyCqIKCgoLMgoKWhIKClKiygoKUhIKClIKClIKCloKUgrqCqIKCgqaogoKCpqiiqLKCgoKCgoKmtJSCgoKCgoKUgoKUgoLMoqiiqKKooqiiqKKogoKUqoKClKiCgqKClJSClIKU2qKClIKClIKCgpS4goKCgqa4goKCyqiCgoKClKiCgoKmqoKClKqCgoKUgoKCpqiCqIKogqiCqqKCpoKmgqYAAhCEgqiCgrqshIKCuqqGgoK8qIKogqqCgoKClKaqopSCooKmqqKUgoKClJSSgqaEgqaCgqqilIKCgpSmgoKmkoKmqoKogoKCgpSUqIKCgoKCgpSCgqiCqIKogqiCqoKogqqCqoKospSCpqiygqaCgpSoooKmgpSClpSEgqaogqqigoKsooKCgqaCppSCzoKCpgAoUoKCgoKUgpSCgpSCgpSCgoKCgoK4goKCgriCgoKC3IKClIKClIKCgoK4gpSCAAgQgoKCgpSCgoKUgpT+goKC", "451-459:1;491-500:1;555-557:1;760-772:1;1187-1195:1;1274-1292:1;1293-1308:2;1505-1535:1;1510-1516:1.1;1519-1527:1.2;1706-1710:1;1731-1736:1;1760-1764:1;1920-1922:1", "", "1038=DisplayName/1/1/4")]
+[assembly: GoPositionMap("github.com/spf13/cobra@v1.10.2/command_win.go", "command_win.cs", "ABw4xKKCgoKUgpQ=")]
 [assembly: GoPositionMap("github.com/spf13/cobra@v1.10.2/completions.go", "completions.cs", "ACdMlgAIFoIAGIwBogACJIIAAhCCAAIQggADEoKCgpSClIKUgqiCgoKmgpSCqKKCgpSClIKUgpSClIKUgqaClKiiAAoWgoKsgoKCpoKCooSUhK6elqyYpoKCjAAHGLaClIKChoKegoKmlISUnoKCrpyCgpaCpoKEloSCvIKqgqaEgoQAAxKChJa4gpYAARCEloKCgpqGzpKekriChqaKpoSCgoK4goaEgpKCzIiCgoK0zKiChIKCppiCgoIABRAABBSCgoKClJSGgoKmpqKElISUpoKCpoKChAACIIKCpqaClIKChAAFEJKUkqamooamgoKCmoKEhJyUgpa4goKCiIKEnJjchKaChKaCiIK4AAIQsoKmgoS4loKChIK4AAwWlI6ChoK4goKCAB8+gqYAHzqClKaCpgAVKoKmABEegpSogqamooKGgpSCgpS4roKYgIKUgpLIhJScgqiCgqiCAAUSmoSCggACEIKCgpQ=", "161-163:1;242-294:1;444-456:1;461-463:2;469-471:3;505-509:4;632-639:1;644-646:2;647-649:3;828-830:1;864-869:2;892-894:3;914-920:4", "", "159=Sprintf/1/2/1,MinimumNArgs/1/1/6,Sprintf/2/2/8;300=Type/1/3/1,Contains/1/2/1,Type/2/3/2,Contains/2/2/2,Type/3/3/3,HasPrefix/1/1/3;543=Root/1/1/5,Name/1/1/5,Sprintf/1/1/3;560=Name/2/2/1;569=Sprintf/1/2/2,Root/1/1/23,Name/1/1/23,Sprintf/2/2/3;605=Sprintf/1/2/2,Root/1/1/25,Name/1/1/25,Sprintf/2/2/3;647=Sprintf/1/2/2,Root/1/1/14,Name/1/1/14,Sprintf/2/2/3;673=Sprintf/1/2/2,Root/1/1/11,Name/1/1/11,Sprintf/2/2/3", "732:29")]
 [assembly: GoPositionMap("github.com/spf13/cobra@v1.10.2/fish_completions.go", "fish_completions.cs", "ABsyhIKClIKClIIA8AHgA4KCgoKoooKClKQ=", "", "", "38=activeHelpEnvVar/1/1/236", "294:17")]
 [assembly: GoPositionMap("github.com/spf13/cobra@v1.10.2/flag_groups.go", "flag_groups.cs", "ACFCsoKCgoKUpM6ygoKCgpSkzrKCgoKClqLOgoKmmIKCgsKCgqaAgqSAgqSAgqSmooKCgqamgoKCgoKWgqaCgrjKgoKClIKCgqaCqIKmpqKCgoKCgoKmgqiClKaCgoKCgoKCpoKogpSmgoKCgoKUggACEIKCpoKCgoLCgoKqgoKEggAFEIKUooK8goLOgoKIgoKC", "93-97:1;234-238:1")]
@@ -120,6 +121,13 @@ public static partial class cobra_package
     public partial struct ShellCompDirective {}
     // </TypeAccessibility>
 
+    // This package initializes from ᴛᴛinit (package_init.cs). A program's entry point runs
+    // it before main; with no Go main to do that (a library used from C#, a test host), this runs it.
+
+    // <PackageInitializers>
+    [GoInit] internal static void initᴛᴛpackage() => builtin.initLibrary(ᴛᴛinit);
+    // </PackageInitializers>
+
     // Go initializes an imported package before the importing package, for every import
     // form - not only the blank one. .NET would never load an assembly nothing has touched
     // yet, so each import that initializes anything is forced below: once per assembly, and
@@ -131,6 +139,7 @@ public static partial class cobra_package
     [GoInit] internal static void initᴛᴛimportꓸcontext() => builtin.initPackage(typeof(context_package));
     [GoInit] internal static void initᴛᴛimportꓸerrors() => builtin.initPackage(typeof(errors_package));
     [GoInit] internal static void initᴛᴛimportꓸfmt() => builtin.initPackage(typeof(fmt_package));
+    [GoInit] internal static void initᴛᴛimportꓸgithub_comꓸinconshreveableꓸmousetrap() => builtin.initPackage(typeof(go.github.com.inconshreveable.mousetrap_package));
     [GoInit] internal static void initᴛᴛimportꓸgithub_comꓸspf13ꓸpflag() => builtin.initPackage(typeof(go.github.com.spf13.pflag_package));
     [GoInit] internal static void initᴛᴛimportꓸio() => builtin.initPackage(typeof(io_package));
     [GoInit] internal static void initᴛᴛimportꓸos() => builtin.initPackage(typeof(os_package));
@@ -199,10 +208,10 @@ partial class cobraᴛCommand {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static io.Reader getIn(this ref Command c, io.Reader def) => cobra_package.getIn⁔(ref c, def);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static Func<ж<Command>, error> /*f*/ UsageFunc(this ж<Command> Ꮡc) => cobra_package.UsageFunc⁔(Ꮡc);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static Func<io.Writer, any, error> getUsageTemplateFunc(this ref Command c) => cobra_package.getUsageTemplateFunc⁔(ref c);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error Usage(this ж<Command> Ꮡc) => cobra_package.Usage⁔(Ꮡc);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static error Usage(this ж<Command> Ꮡc) => cobra_package.Usage⁔(Ꮡc);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static Action<ж<Command>, slice<@string>> HelpFunc(this ж<Command> Ꮡc) => cobra_package.HelpFunc⁔(Ꮡc);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static Func<io.Writer, any, error> getHelpTemplateFunc(this ref Command c) => cobra_package.getHelpTemplateFunc⁔(ref c);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error Help(this ж<Command> Ꮡc) => cobra_package.Help⁔(Ꮡc);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static error Help(this ж<Command> Ꮡc) => cobra_package.Help⁔(Ꮡc);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string UsageString(this ж<Command> Ꮡc) => cobra_package.UsageString⁔(Ꮡc);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static Func<ж<Command>, error, error> /*f*/ FlagErrorFunc(this ref Command c) => cobra_package.FlagErrorFunc⁔(ref c);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static nint UsagePadding(this ref Command c) => cobra_package.UsagePadding⁔(ref c);
@@ -219,7 +228,7 @@ partial class cobraᴛCommand {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<Command> findNext(this ref Command c, @string next) => cobra_package.findNext⁔(ref c, next);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (ж<Command>, slice<@string>, error) Traverse(this ж<Command> Ꮡc, slice<@string> args) => cobra_package.Traverse⁔(Ꮡc, args);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static slice<@string> SuggestionsFor(this ref Command c, @string typedName) => cobra_package.SuggestionsFor⁔(ref c, typedName);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static void VisitParents(this ref Command c, Action<ж<Command>> fn) => cobra_package.VisitParents⁔(ref c, fn);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static void VisitParents(this ref Command c, Action<ж<Command>> fn) => cobra_package.VisitParents⁔(ref c, fn);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Command> Root(this ж<Command> Ꮡc) => cobra_package.Root⁔(Ꮡc);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static nint ArgsLenAtDash(this ref Command c) => cobra_package.ArgsLenAtDash⁔(ref c);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error /*err*/ execute(this ж<Command> Ꮡc, slice<@string> a) => cobra_package.execute⁔(Ꮡc, a);
@@ -228,8 +237,8 @@ partial class cobraᴛCommand {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error ExecuteContext(this ж<Command> Ꮡc, context.Context ctx) => cobra_package.ExecuteContext⁔(Ꮡc, ctx);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error Execute(this ж<Command> Ꮡc) => cobra_package.Execute⁔(Ꮡc);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (ж<Command>, error) ExecuteContextC(this ж<Command> Ꮡc, context.Context ctx) => cobra_package.ExecuteContextC⁔(Ꮡc, ctx);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (ж<Command> cmd, error err) ExecuteC(this ж<Command> Ꮡc) => cobra_package.ExecuteC⁔(Ꮡc);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error ValidateArgs(this ж<Command> Ꮡc, slice<@string> args) => cobra_package.ValidateArgs⁔(Ꮡc, args);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static (ж<Command> cmd, error err) ExecuteC(this ж<Command> Ꮡc) => cobra_package.ExecuteC⁔(Ꮡc);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static error ValidateArgs(this ж<Command> Ꮡc, slice<@string> args) => cobra_package.ValidateArgs⁔(Ꮡc, args);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error ValidateRequiredFlags(this ref Command c) => cobra_package.ValidateRequiredFlags⁔(ref c);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void checkCommandGroups(this ref Command c) => cobra_package.checkCommandGroups⁔(ref c);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static void InitDefaultHelpFlag(this ж<Command> Ꮡc) => cobra_package.InitDefaultHelpFlag⁔(Ꮡc);
